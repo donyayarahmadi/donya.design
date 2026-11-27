@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds site/index.html (home + 4 case studies, hash-routed) from the content below."""
+"""Builds site/index.html (home + case studies, hash-routed) from the content below."""
 from pathlib import Path
 import re
 
@@ -564,6 +564,61 @@ tv_body = f'''
 {figs(("tv-dev.jpg", "<b>Developer notes.</b> Key behaviours to implement, with timings and rules."), cls="one")}
 '''
 
+# ---------------------------------------------------------------- OLTRELAGO (concept)
+olt_body = f'''
+{tldr("A self-initiated concept: a website for a fictional architecture studio on Lake Lecco, where visitors walk through a house by scrolling and then choose a floor to explore, like a residential project configurator.",
+      "Concept project · Product designer, UX, UI & interaction design · prototype built with AI tools",
+      [("3", "versions, until it felt real"), ("2", "floors to explore, plus a second project"), ("9", "scroll chapters, from film to floor plan")])}
+<div class="callout"><b>Concept project.</b> Oltrelago Architettura is a fictional studio, with a made-up name and address. There is no real client, so there are no results to report.</div>
+
+{h2("01 — The problem", "Architecture is spatial. Studio websites are flat.")}
+<p>I looked at the websites of small architecture studios around Lecco and Milan. Most were built from templates: a stock photo, long blocks of text, and often no projects at all. A studio sells space and light, but its website shows neither.</p>
+<ul>
+<li><strong>No sense of space:</strong> visitors can’t feel what it is like to be inside a project.</li>
+<li><strong>No structure:</strong> plans, floors and rooms are hidden in PDFs, or missing.</li>
+<li><strong>No reason to stay:</strong> nothing invites the visitor to explore before they call.</li>
+</ul>
+
+{h2("02 — My role and goal", "Make a visitor feel the space before they visit it")}
+<p>I designed the concept end to end: research, story, interaction, UI, and the working prototype, which I built with AI tools. My background in building and architectural engineering helped here: I know how architects present space, with sections, plans and walkthroughs, so I used the same tools on the web.</p>
+
+{process(("Research", "Local studio websites, plus references: scroll-driven walkthroughs, interior design brands and residential tower sites with a floor picker."),
+         ("Story", "One continuous path: a film, then the house, then its floors, then the contact form."),
+         ("Iterate", "Three versions, each tested in the browser, until the space felt real."),
+         ("Check", "Desktop and mobile, every chapter, the floor picker and the fly-in."))}
+
+{h2("03 — Decisions", "Three versions, one direction")}
+{opts(("no", "A 3D house modelled in code.", "Smooth and interactive, with sky, lake and sunset light. But it looked like a game, not like architecture."),
+      ("no", "A walkthrough of photo-real renders.", "Beautiful and fast, with a Liquid Glass interface. But visitors could only watch, not explore. I kept the glass interface."),
+      ("yes", "A film that becomes a real 3D model.", "The scroll plays a film, which fades into an architectural model with baked lighting. Then the visitor chooses a floor and goes inside."))}
+{figs(("olt-v2.jpg", "<b>Version 2.</b> A scroll walkthrough of photo-real renders, with Liquid Glass cards. Beautiful, but not explorable."), cls="one")}
+
+{h2("04 — The walkthrough", "The scroll is the camera")}
+<p>The page opens with a short film. Scrolling plays it forward and backward, frame by frame. Then the film fades into the 3D model. The roof lifts off to show the first floor, then the ground floor, and the camera walks into the living room, through the double-height space and up to the mezzanine.</p>
+{figs(("olt-film.jpg", "<b>Film.</b> The scroll plays the video, so the visitor controls the pace."),
+      ("olt-cutaway.jpg", "<b>Cutaway.</b> The house opens one floor at a time, like a section drawing."))}
+{figs(("olt-living.jpg", "<b>Inside.</b> At eye level, with the lighting baked into the model."), cls="one")}
+
+{h2("05 — Choose your floor", "From watching to exploring")}
+<p>At the end, the camera pulls back and the visitor takes control. Hovering a floor lights it up with its level tag. Clicking it, or choosing it in the panel and pressing Enter, flies the camera inside. A glass panel then shows the real plan of that floor, rendered from the model, with its rooms. A second tab opens another project, an apartment, as a dollhouse view.</p>
+{figs(("olt-picker.jpg", "<b>Floor picker.</b> Hover to highlight, click to enter, drag to turn the house."),
+      ("olt-plan.jpg", "<b>Inside a floor.</b> The plan and rooms of the floor, next to the 3D view."))}
+{proto("Oltrelago · live prototype", "Scroll through the film and the house, then choose a floor. Works on desktop and mobile.", "olt-picker.jpg", "oltrelago/", tag="LIVE PROTOTYPE")}
+
+{h2("06 — Interface", "Liquid Glass, so the space stays visible")}
+<p>Every control floats over the scene as frosted glass: the navigation, the chapter cards, the index, the floor picker and the plan panel. The model is the hero, so the interface lets it show through instead of covering it.</p>
+<p>On mobile, the panels move to the bottom of the screen and the house sits in the top half, so both fit on one screen.</p>
+{figs(("olt-mobile.jpg", "<b>Mobile.</b> The same story, with the controls at thumb height."), cls="one")}
+
+{h2("07 — What I learned", "Realism comes from light, not from geometry")}
+<ul>
+<li><strong>Light sells space.</strong> A simple model with baked lighting felt more real than a detailed one lit live in the browser.</li>
+<li><strong>Watching is not exploring.</strong> Renders look beautiful, but only the 3D model lets visitors choose where to go.</li>
+<li><strong>Plan and 3D together.</strong> Showing the plan next to the room helps people understand where they are, the way architects read drawings.</li>
+</ul>
+<p class="ch-note">Credits: 3D models “Duplex” and “Apartment floor plan” by SrMonteiro on Sketchfab, CC BY 4.0. Intro video from Coverr, AI-generated.</p>
+'''
+
 CASES = [
     ("education", "Education System", "How subjects, books and exams became one connected system on Aladia.",
      "cover-education.jpg", "education-tabs.jpg",
@@ -599,7 +654,12 @@ CASES = [
      "cover-tv.jpg", "tv-hero.jpg",
      "A self-initiated concept: redesigning the live programme guide of a 500-channel Android TV platform with free, premium and locked content. I designed it from the logic flow to the hi-fi screen, design tokens and a full developer handover, all for D-Pad navigation.",
      [("Type", "Concept project"), ("Role", "Product Designer, UX, UI & design system"), ("Platform", "Android TV, 1920×1080"), ("Input", "D-Pad remote only"), ("Focus", "EPG layout<br>Entitlement states"), ("Deliverables", "Flow, hi-fi, tokens, handover")],
-     tv_body, ("education", "Education System", "Information architecture · System design", "cover-education.jpg")),
+     tv_body, ("oltrelago", "Oltrelago", "Concept · Architecture website", "cover-oltrelago.jpg")),
+    ("oltrelago", "Oltrelago", "A concept website where visitors walk through a house by scrolling, then choose a floor to explore.",
+     "cover-oltrelago.jpg", "olt-cutaway.jpg",
+     "A self-initiated concept for a fictional architecture studio on Lake Lecco. Most small studio websites are flat templates. I designed one where the scroll is the camera: a film turns into a real 3D model, the house opens floor by floor, and the visitor chooses a floor and goes inside.",
+     [("Type", "Concept project"), ("Role", "Product Designer, UX, UI & interaction"), ("Platform", "Web, desktop + mobile"), ("Prototype", "Built with AI tools"), ("Focus", "Scroll storytelling<br>3D floor picker")],
+     olt_body, ("education", "Education System", "Information architecture · System design", "cover-education.jpg")),
 ]
 
 WORKS = [
@@ -610,6 +670,7 @@ WORKS = [
     ("design-system", "Design System", ["Design tokens", "Component library"], "cover-design-system.jpg", ""),
     ("connecta", "Connecta", ["Role-based dashboards", "Setup wizard design"], "cover-connecta.jpg", "right"),
     ("live-tv", "Live TV Guide", ["Concept project", "Android TV · D-Pad UX"], "cover-tv.jpg", ""),
+    ("oltrelago", "Oltrelago", ["Concept project", "3D scroll storytelling"], "cover-oltrelago.jpg", "right"),
 ]
 
 TESTIMONIALS = [
@@ -653,7 +714,7 @@ def home():
     works = "".join(
         f'''<div class="work {side}"><a href="#{slug}">
       <div class="work-media"><img src="img/{img}" alt="{title} case study" loading="lazy"></div>
-      <div class="work-meta"><div><div class="work-num">0{i+1} / 07</div><h3>{title}</h3><span class="view-case">VIEW CASE STUDY →</span></div><div class="tags">{"<br>".join(tags)}</div></div>
+      <div class="work-meta"><div><div class="work-num">0{i+1} / 08</div><h3>{title}</h3><span class="view-case">VIEW CASE STUDY →</span></div><div class="tags">{"<br>".join(tags)}</div></div>
     </a></div>''' for i, (slug, title, tags, img, side) in enumerate(WORKS))
     slides = "".join(
         f'<div class="slide"><blockquote>“{q}”</blockquote><div class="avatar">{ini}</div><div class="who">{who}</div><div class="role">{role}</div></div>'
@@ -701,7 +762,7 @@ def home():
   <div class="frame">
     <div class="cs-split"><div class="sticky"><span class="word l">Case</span><span class="word r">studies</span></div></div>
     <div class="works-head" id="work">
-      <div><span class="eyebrow">Selected works <span class="count">(07)</span></span><h2>Complex products, made simple to use</h2></div>
+      <div><span class="eyebrow">Selected works <span class="count">(08)</span></span><h2>Complex products, made simple to use</h2></div>
     </div>
     <div class="works">{works}{works_fill}</div>
 
