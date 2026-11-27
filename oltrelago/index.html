@@ -270,11 +270,12 @@ const li=setInterval(()=>{const goal=done()?100:Math.min(92,shown+.7);shown+=(go
 setTimeout(()=>{got=need},15000);
 
 // ---------- video as scroll-scrubbed frames ----------
-const vc=$('vid'),vx=vc.getContext('2d'),NF=96,frames=new Array(NF);let firstOK=false,lastDrawn=-1;
+const vc=$('vid'),vx=vc.getContext('2d'),NF=192,frames=new Array(NF);let firstOK=false,lastDrawn=-1;
 const loadF=i=>{const im=new Image();im.decoding='async';im.src=`frames/f${String(i+1).padStart(3,'0')}.jpg`;im.onload=()=>{frames[i]=im;if(i===0&&!firstOK){firstOK=true;got++;lastDrawn=-1}};frames[i]=frames[i]||null;return im};
 loadF(0);for(let i=1;i<NF;i+=2)loadF(i);setTimeout(()=>{for(let i=2;i<NF;i+=2)loadF(i)},400);
+vx.imageSmoothingEnabled=true;vx.imageSmoothingQuality='high';
 const drawFrame=n=>{let i=clamp(Math.round(n),0,NF-1);while(i>0&&!frames[i])i--;const im=frames[i];if(!im||i===lastDrawn)return;lastDrawn=i;
- const W=vc.width,H=vc.height,s=Math.max(W/im.width,H/im.height),w=im.width*s,h=im.height*s;vx.drawImage(im,(W-w)/2,(H-h)/2,w,h)};
+ vx.imageSmoothingQuality='high';const W=vc.width,H=vc.height,s=Math.max(W/im.width,H/im.height),w=im.width*s,h=im.height*s;vx.drawImage(im,(W-w)/2,(H-h)/2,w,h)};
 
 // ---------- 3D ----------
 const canvas=$('gl');
