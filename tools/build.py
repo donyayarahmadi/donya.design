@@ -603,7 +603,7 @@ olt_body = f'''
 <p>At the end, the camera pulls back and the visitor takes control. Hovering a floor lights it up with its level tag. Clicking it, or choosing it in the panel and pressing Enter, flies the camera inside. A glass panel then shows the real plan of that floor, rendered from the model, with its rooms. A second tab opens another project, an apartment, as a dollhouse view.</p>
 {figs(("olt-picker.jpg", "<b>Floor picker.</b> Hover to highlight, click to enter, drag to turn the house."),
       ("olt-plan.jpg", "<b>Inside a floor.</b> The plan and rooms of the floor, next to the 3D view."))}
-{proto("Oltrelago · live prototype", "Scroll through the film and the house, then choose a floor. Works on desktop and mobile.", "olt-picker.jpg", "oltrelago/", tag="LIVE PROTOTYPE")}
+{proto("Oltrelago · live prototype", "Scroll through the film and the house, then choose a floor. Works on desktop and mobile.", "olt-picker.jpg", "oltrelago/index.html", tag="LIVE PROTOTYPE")}
 
 {h2("06 — Interface", "Liquid Glass, so the space stays visible")}
 <p>Every control floats over the scene as frosted glass: the navigation, the chapter cards, the index, the floor picker and the plan panel. The model is the hero, so the interface lets it show through instead of covering it.</p>
