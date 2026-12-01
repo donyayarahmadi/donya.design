@@ -706,8 +706,12 @@ WORKS = [
     ("books", "Book Libraries", ["Content library design", "In-lecture book reader"], "cover-books.jpg", "right"),
     ("design-system", "Design System", ["Design tokens", "Component library"], "cover-design-system.jpg", ""),
     ("connecta", "Connecta", ["Role-based dashboards", "Setup wizard design"], "cover-connecta.jpg", "right"),
+]
+
+MORE = [
     ("live-tv", "Live TV Guide", ["Concept project", "Android TV · D-Pad UX"], "cover-tv.jpg", ""),
-    ("oltrelago", "Oltrelago", ["Concept project", "3D scroll storytelling"], "cover-oltrelago.jpg", "right"),    ("ora", "Ora", ["Concept project", "E-commerce · Click and collect"], "cover-ora.jpg", ""),
+    ("oltrelago", "Oltrelago", ["Concept project", "3D scroll storytelling"], "cover-oltrelago.jpg", "right"),
+    ("ora", "Ora", ["Concept project", "E-commerce · Click and collect"], "cover-ora.jpg", ""),
 ]
 
 TESTIMONIALS = [
@@ -747,12 +751,16 @@ def home():
     steps = "".join(
         f'<div class="step"><div class="step-top"><span>{k}</span>{dots()}</div><div><h3>{t}</h3><p>{d}</p></div></div>'
         for k, t, d in STEPS)
-    works_fill = '<div class="work work-fill"><div class="fill-note motto"><p><span>Every project here started with the same question:</span> how do you make something complex feel simple?</p></div></div>' if len(WORKS) % 2 else ""
-    works = "".join(
-        f'''<div class="work {side}"><a href="#{slug}">
+    motto = '<div class="work work-fill"><div class="fill-note motto"><p><span>Every project here started with the same question:</span> how do you make something complex feel simple?</p></div></div>'
+    def grid(items):
+        cells = "".join(
+            f'''<div class="work {side}"><a href="#{slug}">
       <div class="work-media"><img src="img/{img}" alt="{title} case study" loading="lazy"></div>
-      <div class="work-meta"><div><div class="work-num">0{i+1} / 0{len(WORKS)}</div><h3>{title}</h3><span class="view-case">VIEW CASE STUDY →</span></div><div class="tags">{"<br>".join(tags)}</div></div>
-    </a></div>''' for i, (slug, title, tags, img, side) in enumerate(WORKS))
+      <div class="work-meta"><div><div class="work-num">0{i+1} / 0{len(items)}</div><h3>{title}</h3><span class="view-case">VIEW CASE STUDY →</span></div><div class="tags">{"<br>".join(tags)}</div></div>
+    </a></div>''' for i, (slug, title, tags, img, side) in enumerate(items))
+        return cells + (motto if len(items) % 2 else "")
+    works = grid(WORKS)
+    more = grid(MORE)
     slides = "".join(
         f'<div class="slide"><blockquote>“{q}”</blockquote><div class="avatar">{ini}</div><div class="who">{who}</div><div class="role">{role}</div></div>'
         for q, who, role, ini in TESTIMONIALS)
@@ -799,9 +807,14 @@ def home():
   <div class="frame">
     <div class="cs-split"><div class="sticky"><span class="word l">Case</span><span class="word r">studies</span></div></div>
     <div class="works-head" id="work">
-      <div><span class="eyebrow">Selected works <span class="count">(08)</span></span><h2>Complex products, made simple to use</h2></div>
+      <div><span class="eyebrow">Selected works <span class="count">(0{len(WORKS)})</span></span><h2>Complex products, made simple to use</h2></div>
     </div>
-    <div class="works">{works}{works_fill}</div>
+    <div class="works">{works}</div>
+
+    <div class="works-head more-head" id="more-work">
+      <div><span class="eyebrow">More work <span class="count">(0{len(MORE)})</span></span><h2>Concepts and side projects</h2></div>
+    </div>
+    <div class="works more-works">{more}</div>
 
     <div class="rule"></div>
     <div class="testi">
