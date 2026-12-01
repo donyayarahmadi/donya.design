@@ -824,3 +824,6 @@ figcaption{max-width:62ch}
 .cv-nums { grid-template-columns: 1fr 1fr; }
 .cv-nums .cv-num:last-child:nth-child(odd) { grid-column: span 2; border-right: 0; }
 .cv { border-top: 1px solid var(--line); }
+/* CV header: download button on the right edge */
+.cv-btns { justify-self: end; justify-content: flex-end; }
+@media (max-width: 760px) { .cv-btns { justify-self: start; justify-content: flex-start; } }

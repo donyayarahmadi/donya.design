@@ -622,33 +622,52 @@ olt_body = f'''
 
 # ---------------------------------------------------------------- ORA (concept)
 ora_body = f'''
-{tldr("A self-initiated concept: the online shop of a fictional womenswear brand with two boutiques on the lake. One site to browse the collection, build a look, and choose home delivery or pick-up in either boutique.",
-      "Concept project · Product designer, UX & UI · live prototype built with AI in Higgsfield",
-      [("2", "boutiques, one online shop"), ("10", "pieces in the demo catalogue"), ("3", "ways to get an order: home or either boutique")])}
-<div class="callout"><b>Concept project.</b> Ora is a fictional brand. There are no real orders or payments, and the images are AI-generated.</div>
+{tldr("A redesign of a real boutique’s online shop, renamed Ora, made as a demo for local shops. The original site hid what makes a local shop worth buying from: its stores, pick-up and opening hours. The redesign puts them everywhere.",
+      "Concept redesign · Product designer, UX & UI · live prototype built with AI in Higgsfield",
+      [("2", "boutiques, one online shop"), ("1", "level of navigation, down from 3"), ("3", "ways to get an order: home or either boutique")])}
+<div class="callout"><b>Concept redesign.</b> Ora is based on a real boutique’s website, with a new name. The products and images are AI-generated, and there are no real orders or payments.</div>
 
-{h2("01 — The idea", "Two boutiques, one online shop")}
-<p>Ora has two shops a few steps apart. Ora Abbigliamento sells womenswear, its own lines, leather and shoes. Ora Accessori sells bijoux, bags, scarves and gifts. The website brings both into one catalogue, so a look can mix pieces from the two shops.</p>
+{h2("01 — Context", "A demo for local shops")}
+<p>I offer website redesigns to small local businesses. To show a boutique what its site could be, I took the online shop of a real boutique, renamed it Ora, and redesigned it end to end.</p>
 
-{h2("02 — Browsing", "Find a piece fast")}
+{h2("02 — The problem", "The original shop hid what makes it local")}
+<ul>
+<li><strong>Deep menus:</strong> three levels of drop-downs, with some categories listed twice and named differently on different pages.</li>
+<li><strong>No reasons to trust it:</strong> shipping costs, delivery times, returns, store addresses and opening hours were not on the product page.</li>
+<li><strong>Confusing product options:</strong> the colours in the drop-down did not match the colours in the photos.</li>
+<li><strong>Hard on mobile:</strong> pinch-to-zoom was turned off, so shoppers could not look closely at a product.</li>
+</ul>
+
+{h2("03 — Decisions", "Show the shops, flatten the menu")}
+{opts(("no", "Store details behind footer links.", "How the original did it. Visitors had to go looking for addresses, hours and returns."),
+      ("yes", "The boutiques on every step.", "Free pick-up and returns in the top bar, a card for each boutique with address and hours, and pick-up in either shop at checkout."))}
+{opts(("no", "Three levels of drop-downs.", "Every category reachable, but hard to scan, with duplicates."),
+      ("yes", "One level of categories.", "New in, the main categories and Sale in one row, with filters on the grid for the rest."))}
+{h2("04 — Browsing", "Find a piece fast")}
 <p>The home page leads into four categories, then the New in grid. Visitors can filter by category, size, colour, price and sale, and sort by newest or price. On each product, Quick add shows the sizes, so a piece goes into the bag in two clicks without leaving the grid.</p>
 {figs(("ora-categories.jpg", "<b>Shop by category.</b> Four entry points, then the New in grid with filters."), cls="one")}
 
-{h2("03 — Shop the look", "Sell the outfit, not only the piece")}
+{h2("05 — Shop the look", "Sell the outfit, not only the piece")}
 <p>A styled photo has numbered points on each piece. Next to it, the list shows every item with its price, and one button adds the full look to the bag in size M. Sizes can be changed in the bag.</p>
 {figs(("ora-look.jpg", "<b>Shop the look.</b> Four pieces, one button, and a short message to confirm."), cls="one")}
 
-{h2("04 — Bag and checkout", "Delivery or pick-up, in one flow")}
+{h2("06 — Bag and checkout", "Delivery or pick-up, in one flow")}
 <p>The bag opens as a side drawer. A bar shows how far the visitor is from free shipping. Size and quantity can be changed for each item. Checkout is for guests, with an optional account, in three steps: contact, delivery and payment.</p>
 <p>Delivery offers home delivery or free pick-up in either boutique, ready in 2 hours. Payment offers card, PayPal, Apple Pay, or paying at pick-up.</p>
 {figs(("ora-bag.jpg", "<b>Bag.</b> Free shipping progress, sizes and quantities, and the subtotal."),
       ("ora-checkout.jpg", "<b>Checkout.</b> Guest checkout, with the order summary always visible."))}
 
-{h2("05 — The boutiques", "The shop online, the shops in town")}
+{h2("07 — The boutiques", "The shop online, the shops in town")}
 <p>Each boutique has its own card with what it sells, its address and opening hours. Below, an Instagram row links each post to the product, and Ora Club invites visitors to join for early arrivals and 10% off their first order.</p>
 {figs(("ora-boutiques.jpg", "<b>Boutiques.</b> What each shop sells, where it is, and when it is open."),
       ("ora-club.jpg", "<b>Instagram and Ora Club.</b> Shop the feed, and join the club."))}
 {proto("Ora · live site", "Browse the collection, add the full look, and go through the checkout. No real payment is made.", "ora-look.jpg", "https://ora-boutique-lago.higgsfield.app/", tag="LIVE PROTOTYPE")}
+
+{h2("08 — What I learned", "Local trust matters")}
+<ul>
+<li><strong>Trust is part of the interface.</strong> For a local shop, real addresses, opening hours and pick-up are as important as the products.</li>
+<li><strong>Small shops need simple structure.</strong> One clear level of categories plus filters is easier to use, and easier for the owner to keep up to date.</li>
+</ul>
 '''
 
 CASES = [
@@ -694,8 +713,8 @@ CASES = [
      olt_body, ("ora", "Ora", "Concept · E-commerce website", "cover-ora.jpg")),
     ("ora", "Ora", "A concept online shop for a womenswear brand with two boutiques on the lake.",
      "cover-ora.jpg", "ora-hero.jpg",
-     "A self-initiated concept for a fictional womenswear brand with two boutiques on the lake. I designed one online shop for both: a catalogue with filters and quick add, a shop-the-look section, a bag drawer, and a guest checkout with home delivery or pick-up in either boutique.",
-     [("Type", "Concept project"), ("Role", "Product Designer, UX & UI"), ("Platform", "Web, responsive"), ("Prototype", "Built with AI in Higgsfield"), ("Focus", "E-commerce flow<br>Click and collect")],
+     "A redesign of a real boutique’s online shop, renamed Ora, made as a demo for local shops. In the redesign, one online shop serves two boutiques: a catalogue with filters and quick add, a shop-the-look section, a bag drawer, and a guest checkout with home delivery or pick-up in either boutique.",
+     [("Type", "Concept redesign"), ("Role", "Product Designer, UX & UI"), ("Platform", "Web, responsive"), ("Prototype", "Built with AI in Higgsfield"), ("Focus", "E-commerce flow<br>Click and collect")],
      ora_body, ("education", "Education System", "Information architecture · System design", "cover-education.jpg")),
 ]
 
@@ -789,7 +808,7 @@ def cv_section():
     <section class="cv" id="cv">
       <div class="cv-head">
         <div><span class="eyebrow">CV</span><h2>Experience</h2></div>
-        <div class="cv-btns"><a class="cv-dl" href="Donya_Yarahmadi_CV.pdf" target="_blank" rel="noopener">Download CV <span>PDF ↓</span></a><a class="cv-dl cv-ghost" href="#work">See my work <span>↓</span></a></div>
+        <div class="cv-btns"><a class="cv-dl" href="Donya_Yarahmadi_CV.pdf" target="_blank" rel="noopener">Download CV <span>PDF ↓</span></a></div>
       </div>
       <div class="cv-jobs">{jobs}</div>
       <div class="cv-grid">
@@ -798,7 +817,6 @@ def cv_section():
         <div class="cv-col"><span class="eyebrow">Skills</span><ul class="cv-list">{skills}</ul></div>
         <div class="cv-col"><span class="eyebrow">Languages</span><ul class="cv-list">{langs}</ul></div>
       </div>
-      <a class="cv-next" href="#work"><span class="eyebrow">Next</span><b>See my work</b><i>↓</i></a>
     </section>'''
 
 
@@ -853,7 +871,6 @@ def home():
 
 
   <div class="frame">
-    {cv_section()}
     <div class="works-head" id="work">
       <div><span class="eyebrow">Selected works <span class="count">(0{len(WORKS)})</span></span><h2>Complex products, made simple to use</h2></div>
     </div>
@@ -863,6 +880,7 @@ def home():
       <div><span class="eyebrow">More work <span class="count">(0{len(MORE)})</span></span><h2>Concepts and side projects</h2></div>
     </div>
     <div class="works more-works">{more}</div>
+    {cv_section()}
 
     <div class="rule"></div>
     <div class="testi">
