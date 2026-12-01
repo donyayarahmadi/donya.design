@@ -77,10 +77,28 @@ def research(method, rows, note=""):
     n = f'<p class="ch-note">{note}</p>' if note else ""
     return f'<div class="research reveal"><span class="flow-tag">USABILITY TESTING</span><p class="rm">{method}</p><table><thead><tr><th>Measure</th><th>Before</th><th>After</th></tr></thead><tbody>{r}</tbody></table>{n}</div>'
 
-def needs(rows, note=""):
-    r = "".join(f'<tr><td>{a}</td><td>{b}</td><td class="after">{c}</td></tr>' for a, b, c in rows)
-    n = f'<p class="ch-note">{note}</p>' if note else ""
-    return f'<div class="research reveal"><span class="flow-tag">FROM NEED TO IDEA</span><table><thead><tr><th>The customer wants</th><th>In the prototype</th><th>How we measure it</th></tr></thead><tbody>{r}</tbody></table>{n}</div>'
+LEVER_CLS = {"Visitors": "lv-v", "Conversion": "lv-c", "Order value": "lv-o", "Loyalty": "lv-l", "Data": "lv-d"}
+
+def needs(rows):
+    """rows: (need, idea, measure, lever)"""
+    cards = "".join(f'''<div class="need reveal"><div class="need-top"><span class="pn">{i+1:02d}</span><span class="lever {LEVER_CLS[lv]}">{lv}</span></div>
+      <h4>{n}</h4><p>{idea}</p><div class="need-m"><small>Measure</small><b>{m}</b></div></div>''' for i, (n, idea, m, lv) in enumerate(rows))
+    return f'<div class="needs">{cards}</div>'
+
+def formula():
+    parts = [("Visitors", "lv-v"), ("Conversion", "lv-c"), ("Order value", "lv-o"), ("Loyalty", "lv-l")]
+    inner = '<span class="op">×</span>'.join(f'<span class="lever big {c}">{n}</span>' for n, c in parts)
+    return f'<div class="formula reveal">{inner}<span class="op">=</span><span class="lever big lv-r">Online sales</span></div>'
+
+def pillars(*items):
+    """items: (lever, title, [initiatives], measure)"""
+    out = "".join(f'''<div class="pillar reveal"><span class="lever {LEVER_CLS[lv]}">{lv}</span><h4>{t}</h4><ul>{"".join(f"<li>{x}</li>" for x in ini)}</ul><div class="need-m"><small>Measure</small><b>{m}</b></div></div>''' for lv, t, ini, m in items)
+    return f'<div class="pillars">{out}</div>'
+
+def channels(*items):
+    """items: (channel, title, text, measure)"""
+    out = "".join(f'''<div class="channel reveal"><span class="flow-tag">{c}</span><h4>{t}</h4><p>{x}</p><div class="need-m"><small>Measure</small><b>{m}</b></div></div>''' for c, t, x, m in items)
+    return f'<div class="channels">{out}</div>'
 
 def iatree(focus=None, note=None):
     def col(name, sub, groups, item, details):
@@ -627,41 +645,49 @@ olt_body = f'''
 
 # ---------------------------------------------------------------- ORA (concept)
 ora_body = f'''
-{tldr("A proposal for two sister boutiques in a lake town. One sold clothes online, the other only had a showcase site. I designed one online shop for both, and tied every idea to a sales measure.",
-      "Concept redesign · Product designer, UX & UI · live prototype built with AI in Higgsfield",
-      [("2 → 1", "websites, now one shop and one bag"), ("13", "ideas, each tied to a sales measure"), ("1", "level of navigation, down from 3")])}
-<div class="callout"><b>Concept redesign.</b> Ora is based on a real proposal for two local boutiques, with a new name. The products and images in the prototype are AI-generated, and there are no real orders or payments.</div>
+{tldr("A proposal for two sister boutiques in a lake town. One sold clothes online, the other only had a showcase site. I designed a plan to grow their online sales: one shop for both, marketing that leads every post to a product page, and a measure for every idea.",
+      "Concept · Product designer: UX, UI, e-commerce growth and marketing · prototype built with AI in Higgsfield",
+      [("2 → 1", "websites, now one shop and one bag"), ("5", "growth levers, each with its own measure"), ("13", "ideas, each tied to one lever")])}
+<div class="callout"><b>Concept project.</b> Ora is based on a real proposal for two local boutiques, with a new name. The products and images in the prototype are AI-generated, and there are no real orders or payments.</div>
 
 {h2("01 — Context", "Two boutiques, two websites")}
 <p>Two boutiques from the same family sit a few streets apart. One sells womenswear, its own lines, leather and shoes, and has an online shop. The other sells bijoux, accessories and gifts, but its website is only a showcase: nothing can be bought online.</p>
-<p>I prepared a proposal for one new online shop for both. Later I renamed it Ora, and now I use it as a demo for other local shops.</p>
+<p>The goal was not a new look. It was more online sales. So I designed the shop, the marketing around it and the way to measure both. Later I renamed it Ora, and now I use it as a demo for other local shops.</p>
 
 {h2("02 — The problem", "The online shop hid what makes it local")}
-<p>I started from what already worked: own lines with names people remember, rich product pages, an active Instagram, and WhatsApp for questions. Then I listed what got in the way.</p>
+<p>I started from what already worked: own lines with names people remember, rich product pages, an active Instagram, and WhatsApp for questions. Then I listed what got in the way of sales.</p>
 <ul>
 <li><strong>One shop offline:</strong> the accessories could not be bought online, so the two boutiques could not sell together.</li>
 <li><strong>Deep menus:</strong> three levels of drop-downs, with some categories listed twice and named differently on different pages.</li>
 <li><strong>No reasons to trust it:</strong> shipping costs, delivery times, returns, store addresses and opening hours were not on the product page.</li>
 <li><strong>Confusing product options:</strong> the colours in the drop-down did not match the colours in the photos.</li>
 <li><strong>Hard on mobile:</strong> pinch-to-zoom was turned off, so shoppers could not look closely at a product.</li>
+<li><strong>Marketing that stopped short:</strong> Instagram was active, but posts did not lead to a product, and there was no way to see which channel sold.</li>
 </ul>
 {figs(("ora-before-menu.jpg", "<b>Before: the Shop menu.</b> Lines, clothing and leather in one large drop-down, with more menus next to it."),
       ("ora-before-product.jpg", "<b>Before: a product page.</b> Options in drop-downs, and no shipping, returns or store details."))}
 
-{h2("03 — Process", "From each need to one idea and one measure")}
-{process(("Audit", "Studied the public pages of both sites: strengths first, then problems."),
-         ("Needs", "Turned each problem into a customer need, an idea in the prototype, and a way to measure it."),
-         ("Prototype", "Built the shop as a working prototype with AI, so the ideas could be clicked, not just read."),
-         ("Beyond the shop", "Added a back office for both boutiques, a marketing kit, and a platform plan in six phases."))}
-{needs([("Find her size fast", "Filters for size, colour, price and availability, in a drawer on mobile", "Filter use, time to reach a product"),
-        ("Add to the bag in one click", "Quick add, with the size chosen from the grid", "Adds to bag from the catalogue"),
-        ("Know what to wear it with", "Complete the look, size guide, stock per boutique, WhatsApp", "Items per order, returns for wrong size"),
-        ("Know when shipping is free", "One free-shipping threshold, with a progress bar in the bag", "Average order value"),
-        ("Buy the accessories too", "Both boutiques in the same bag", "Orders with items from both shops"),
-        ("Pay simply", "One-page guest checkout, pick-up in a boutique, total always visible", "Checkout abandonment"),
-        ("Find the boutiques", "A boutique page with contacts, directions and opening hours", "Clicks on directions and WhatsApp")])}
+{h2("03 — Growth model", "Every idea moves one number")}
+<p>Online sales come from four numbers multiplied together. I built the plan on five pillars: four that each move one number, and a fifth, data, that keeps them all in check.</p>
+{formula()}
+{pillars(("Visitors", "Digital marketing", ["One content plan for both boutiques’ Instagram accounts", "Meta Ads with a dynamic catalogue and retargeting", "Basic SEO and Google Business profiles", "UTM tags on every link"], "Monthly sessions, return on ad spend"),
+         ("Conversion", "UX optimisation", ["Filters for size, colour, price and availability", "Quick add and a sticky bar on mobile", "Guest checkout and in-store pick-up", "Size guide and WhatsApp help on the product page"], "Conversion rate, checkout abandonment"),
+         ("Order value", "Cross-selling", ["Complete the look on every product page", "Shop the look on the home page and in emails", "Small accessories suggested in the bag", "One free-shipping threshold with a progress bar"], "Average order value, orders with 2+ items"),
+         ("Loyalty", "Email and WhatsApp", ["Welcome, abandoned cart and post-purchase emails", "WhatsApp for order updates, promotions only with consent", "One club, with the same points online and in store"], "Repeat purchase in 90 days, email revenue"),
+         ("Data", "Analytics", ["One dashboard for both boutiques", "A monthly report with 6 KPIs and three priorities", "Monthly A/B tests on pages, emails and ads"], "All levers"))}
+<p class="ch-note">I also built a simple model of how small gains add up. It uses demo data and cautious guesses, to be checked with real data and A/B tests, so I don’t show its numbers here as results.</p>
 
-{h2("04 — Decisions", "One shop, with the boutiques on every step")}
+{h2("04 — From need to idea", "Each customer need becomes one idea")}
+<p>For the shop itself, I turned each problem into a customer need, an idea in the prototype, and a way to measure it.</p>
+{needs([("Find her size fast", "Filters for size, colour, price and availability, in a drawer on mobile.", "Filter use, time to reach a product", "Conversion"),
+        ("Add to the bag in one click", "Quick add, with the size chosen right on the grid.", "Adds to bag from the catalogue", "Conversion"),
+        ("Know what to wear it with", "Complete the look, a size guide, stock per boutique and WhatsApp help.", "Items per order, returns for wrong size", "Order value"),
+        ("Know when shipping is free", "One free-shipping threshold, with a progress bar in the bag.", "Average order value", "Order value"),
+        ("Buy the accessories too", "Both boutiques in the same catalogue and the same bag.", "Orders with items from both shops", "Visitors"),
+        ("Pay simply", "One-page guest checkout, pick-up in a boutique, total always visible.", "Checkout abandonment", "Conversion"),
+        ("Find the boutiques", "A boutique page with contacts, directions and opening hours.", "Clicks on directions and WhatsApp", "Visitors")])}
+
+{h2("05 — Decisions", "One shop, with the boutiques on every step")}
 {opts(("no", "Two separate websites.", "Each boutique keeps its own site, and the accessories stay offline."),
       ("yes", "One shop, two boutiques.", "Each boutique keeps its name, but customers share one catalogue, one bag, one account and one checkout. A coat and a pair of earrings go in the same order."))}
 {opts(("no", "Store details behind footer links.", "How the original did it. Visitors had to go looking for addresses, hours and returns."),
@@ -669,30 +695,36 @@ ora_body = f'''
 {opts(("no", "Three levels of drop-downs.", "Every category reachable, but hard to scan, with duplicates."),
       ("yes", "One level of categories.", "New in, the main categories and Sale in one row, with filters on the grid for the rest."))}
 
-{h2("05 — Measuring the ideas", "Every idea moves one number")}
-<p>Online sales are visitors × conversion × average order value. I linked each of the 13 ideas to one of these levers, and built a simple model to show how small gains add up. The model uses demo data and cautious guesses, to be checked later with real data and A/B tests, so I don’t show its numbers here as results.</p>
+{h2("06 — Marketing", "One voice, from post to bag")}
+<p>A new shop only sells if people reach it. I designed a seasonal campaign, “Winter on the lake”, with the same colours, tone and photos on every channel. Every piece leads to a product page, and every link is tagged, so we can see which channel sells.</p>
+{channels(("INSTAGRAM", "Posts that lead to a product", "Three posts with shopping tags, and a weekly plan: hero product, a styling reel filmed in the boutique, bijoux prices, and a story poll. The two accounts mention each other, so an outfit always ends with an accessory.", "Clicks to product pages"),
+          ("META ADS", "Retargeting with the real catalogue", "Ads for people who already visited, built from the shop’s catalogue, plus look carousels and stories. A 4-week test, then the budget moves to what sells best.", "Return on ad spend, cost per purchase"),
+          ("EMAIL", "Launch and abandoned cart", "A launch newsletter with one main button and three products. If a bag is left, a reminder after 1 hour, pairings after 24 hours, and free shipping after 72 hours only for larger bags.", "Revenue per email, carts recovered"),
+          ("WHATSAPP", "Help first, promotions with consent", "Answers about size and stock, and a message when the order is ready. Promotions only with separate consent, at most twice a month, and STOP always works.", "Replies, pick-ups"),
+          ("LANDING PAGE", "Seasonal gift page", "A Christmas page with budget filters, a delivery deadline and free gift wrapping, where ads, emails and posts all land.", "Conversion from campaigns"),
+          ("LOYALTY", "Ora Club", "One card at the till and at checkout, with points in both. Three levels, plus welcome, post-purchase and win-back emails.", "Repeat purchase, online and in-store buyers"))}
 
-{h2("06 — Browsing", "Find a piece fast")}
+{h2("07 — Browsing", "Find a piece fast")}
 <p>The home page leads into four categories, then the New in grid. Visitors can filter by category, size, colour, price and sale, and sort by newest or price. On each product, Quick add shows the sizes, so a piece goes into the bag in two clicks without leaving the grid.</p>
 {figs(("ora-categories.jpg", "<b>Shop by category.</b> Four entry points, then the New in grid with filters."), cls="one")}
 
-{h2("07 — Shop the look", "Sell the outfit, not only the piece")}
+{h2("08 — Shop the look", "Sell the outfit, not only the piece")}
 <p>A styled photo has numbered points on each piece. Next to it, the list shows every item with its price, and one button adds the full look to the bag in size M. Sizes can be changed in the bag.</p>
 {figs(("ora-look.jpg", "<b>Shop the look.</b> Four pieces, one button, and a short message to confirm."), cls="one")}
 
-{h2("08 — Bag and checkout", "Delivery or pick-up, in one flow")}
+{h2("09 — Bag and checkout", "Delivery or pick-up, in one flow")}
 <p>The bag opens as a side drawer. A bar shows how far the visitor is from free shipping. Size and quantity can be changed for each item. Checkout is for guests, with an optional account, in three steps: contact, delivery and payment.</p>
 <p>Delivery offers home delivery or free pick-up in either boutique, ready in 2 hours. Payment offers card, PayPal, Apple Pay, or paying at pick-up.</p>
 {figs(("ora-bag.jpg", "<b>Bag.</b> Free shipping progress, sizes and quantities, and the subtotal."),
       ("ora-checkout.jpg", "<b>Checkout.</b> Guest checkout, with the order summary always visible."))}
 
-{h2("09 — The boutiques", "The shop online, the shops in town")}
+{h2("10 — The boutiques", "The shop online, the shops in town")}
 <p>Each boutique has its own card with what it sells, its address and opening hours. Below, an Instagram row links each post to the product, and Ora Club invites visitors to join for early arrivals and 10% off their first order.</p>
 {figs(("ora-boutiques.jpg", "<b>Boutiques.</b> What each shop sells, where it is, and when it is open."),
       ("ora-club.jpg", "<b>Instagram and Ora Club.</b> Shop the feed, and join the club."))}
 {proto("Ora · live site", "Browse the collection, add the full look, and go through the checkout. No real payment is made.", "ora-look.jpg", "https://ora-boutique-lago.higgsfield.app/", tag="LIVE PROTOTYPE")}
 
-{h2("10 — What I learned", "Local trust matters")}
+{h2("11 — What I learned", "Local trust matters")}
 <p>For a local shop, trust is part of the interface. Real addresses, opening hours, pick-up and a quick answer on WhatsApp matter as much as the products.</p>
 '''
 
@@ -736,11 +768,11 @@ CASES = [
      "cover-oltrelago.jpg", "olt-cutaway.jpg",
      "A self-initiated concept for a fictional architecture studio on Lake Lecco. Most small studio websites are flat templates. I designed one where the scroll is the camera: a film turns into a real 3D model, the house opens floor by floor, and the visitor chooses a floor and goes inside.",
      [("Type", "Concept project"), ("Role", "Product Designer, UX, UI & interaction"), ("Platform", "Web, desktop + mobile"), ("Prototype", "Built with AI tools"), ("Focus", "Scroll storytelling<br>3D floor picker")],
-     olt_body, ("ora", "Ora", "Concept · E-commerce website", "cover-ora.jpg")),
+     olt_body, ("ora", "Ora", "Concept · E-commerce growth", "cover-ora.jpg")),
     ("ora", "Ora", "A concept online shop for a womenswear brand with two boutiques on the lake.",
      "cover-ora.jpg", "ora-hero.jpg",
-     "A proposal for two sister boutiques with two separate websites, only one of them a shop. I designed one online shop for both: one catalogue and one bag, filters and quick add, shop the look, and a guest checkout with pick-up in either boutique. Renamed Ora, it is now my demo for local shops.",
-     [("Type", "Concept redesign"), ("Role", "Product Designer, UX & UI"), ("Platform", "Web, responsive"), ("Prototype", "Built with AI in Higgsfield"), ("Focus", "E-commerce flow<br>Click and collect")],
+     "A proposal to grow the online sales of two sister boutiques with two separate websites. I designed one online shop for both, a marketing plan that leads every post to a product page, and a measure for every idea. Renamed Ora, it is now my demo for local shops.",
+     [("Type", "Concept project"), ("Role", "Product Designer, UX, UI & growth"), ("Platform", "Web, responsive"), ("Prototype", "Built with AI in Higgsfield"), ("Focus", "E-commerce growth<br>Marketing &amp; click and collect")],
      ora_body, ("education", "Education System", "Information architecture · System design", "cover-education.jpg")),
 ]
 
@@ -756,7 +788,7 @@ WORKS = [
 MORE = [
     ("live-tv", "Live TV Guide", ["Concept project", "Android TV · D-Pad UX"], "cover-tv.jpg", ""),
     ("oltrelago", "Oltrelago", ["Concept project", "3D scroll storytelling"], "cover-oltrelago.jpg", "right"),
-    ("ora", "Ora", ["Concept project", "E-commerce · Click and collect"], "cover-ora.jpg", ""),
+    ("ora", "Ora", ["Concept project", "E-commerce growth · Marketing"], "cover-ora.jpg", ""),
 ]
 
 TESTIMONIALS = [

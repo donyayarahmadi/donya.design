@@ -827,3 +827,36 @@ figcaption{max-width:62ch}
 /* CV header: download button on the right edge */
 .cv-btns { justify-self: end; justify-content: flex-end; }
 @media (max-width: 760px) { .cv-btns { justify-self: start; justify-content: flex-start; } }
+/* ---------- Ora: growth model, need cards, channels ---------- */
+.lever { display: inline-block; font: 500 11px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; padding: 6px 9px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.lv-v { color: #2f6f8f; background: #eaf3f7; }
+.lv-c { color: #2f7a52; background: #e9f5ee; }
+.lv-o { color: #a2611a; background: #fbf1e4; }
+.lv-l { color: #8a3f7a; background: #f6eaf3; }
+.lv-d { color: #55524c; background: #efede8; }
+.lv-r { color: #fff; background: var(--ink, #0a0a0a); border-color: var(--ink, #0a0a0a); }
+.lever.big { font-size: 12px; padding: 10px 14px; }
+.formula { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 28px 0 22px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.formula .op { font: 300 22px/1 var(--f-sans); color: var(--muted); }
+.pillars, .needs, .channels { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0 40px; }
+.pillar, .need, .channel { display: flex; flex-direction: column; gap: 10px; padding: 22px 22px 20px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.pillars .pillar:last-child:nth-child(odd), .needs .need:last-child:nth-child(odd), .channels .channel:last-child:nth-child(odd) { grid-column: span 2; }
+.pillar h4, .need h4, .channel h4 { margin: 4px 0 0; font: 600 19px/1.25 var(--f-sans); letter-spacing: -0.01em; }
+.pillar ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.pillar li { position: relative; padding-left: 18px; font-size: 15px; line-height: 1.45; }
+.pillar li::before { content: ""; position: absolute; left: 0; top: .7em; width: 8px; height: 1px; background: var(--ink, #0a0a0a); }
+.need p, .channel p { margin: 0 !important; font-size: 15px; line-height: 1.5; color: var(--ink-2, #3a3833); }
+.need-top { display: flex; align-items: center; justify-content: space-between; }
+.need-top .pn { font: 400 12px/1 var(--f-mono); color: var(--muted); }
+.need-m { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+.need-m small { font: 400 11px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.need-m b { font: 600 15px/1.35 var(--f-sans); }
+.channel .flow-tag { align-self: flex-start; }
+@media (max-width: 760px) {
+  .pillars, .needs, .channels { grid-template-columns: 1fr; }
+  .pillars .pillar:last-child:nth-child(odd), .needs .need:last-child:nth-child(odd), .channels .channel:last-child:nth-child(odd) { grid-column: auto; }
+}
+.pillar > .lever { align-self: flex-start; }
+.formula { gap: 8px; padding: 20px; }
+.lever.big { font-size: 11px; padding: 9px 11px; }
+.formula .op { font-size: 18px; }
