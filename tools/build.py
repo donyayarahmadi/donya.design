@@ -865,19 +865,6 @@ def home():
     <div class="stats"><div class="cols">{stats}</div></div>
   </div>
 
-  <section class="approach dark">
-    <div class="gl"><span></span><span></span><span></span><span></span></div>
-    <div class="frame">
-      <div class="rule"></div>
-      <div class="approach-head"><span class="eyebrow">Approach <span class="count">(04)</span></span><h2 class="approach-title">How I work</h2></div>
-      <div class="rule"></div>
-      <div class="approach-grid">
-        <div class="approach-img"><img src="img/approach.jpg" alt="Illustration of my process as four stacked layers: constraints, structure, every state, shipped" loading="lazy"></div>
-        {steps}
-      </div>
-      <div class="approach-foot"></div>
-    </div>
-  </section>
 
   <div class="frame">
     {cv_section()}
