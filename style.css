@@ -806,3 +806,13 @@ figcaption{max-width:62ch}
   .cv-grid { grid-template-columns: 1fr; }
   .cv-col + .cv-col { border-left: 0; border-top: 1px solid var(--line); }
 }
+/* CV buttons: download + jump to works */
+.cv-btns { grid-column: 2; display: flex; flex-wrap: wrap; gap: 10px; }
+.cv-ghost { background: transparent; color: var(--ink, #0a0a0a); box-shadow: inset 0 0 0 1px var(--ink, #0a0a0a); }
+.cv-next { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 36px var(--pad); border-top: 1px solid var(--line); transition: background .25s; }
+.cv-next .eyebrow { flex: 1; }
+.cv-next b { font: 700 clamp(28px, 3vw, 48px)/1 var(--f-display); letter-spacing: -0.03em; }
+.cv-next i { font-style: normal; font-size: clamp(28px, 3vw, 48px); line-height: 1; transition: transform .25s; }
+.cv-next:hover { background: rgba(10,10,10,.03); }
+.cv-next:hover i { transform: translateY(6px); }
+@media (max-width: 760px) { .cv-btns { grid-column: 1; } }

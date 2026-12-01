@@ -802,7 +802,7 @@ def cv_section():
       <div class="cv-head">
         <div><span class="eyebrow">Résumé <span class="count">(CV)</span></span><h2>Experience</h2></div>
         <p>UI/UX designer with 3+ years of end-to-end design for websites, apps and B2B and B2C products. I use AI tools every day to explore and prototype, and I work closely with engineers.</p>
-        <a class="cv-dl" href="Donya_Yarahmadi_CV.pdf" target="_blank" rel="noopener">Download CV <span>PDF ↓</span></a>
+        <div class="cv-btns"><a class="cv-dl" href="Donya_Yarahmadi_CV.pdf" target="_blank" rel="noopener">Download CV <span>PDF ↓</span></a><a class="cv-dl cv-ghost" href="#work">See my work <span>↓</span></a></div>
       </div>
       <div class="cv-jobs">{jobs}</div>
       <div class="cv-grid">
@@ -811,6 +811,7 @@ def cv_section():
         <div class="cv-col"><span class="eyebrow">Skills</span><ul class="cv-list">{skills}</ul></div>
         <div class="cv-col"><span class="eyebrow">Languages</span><ul class="cv-list">{langs}</ul></div>
       </div>
+      <a class="cv-next" href="#work"><span class="eyebrow">Next</span><b>See my work</b><i>↓</i></a>
     </section>'''
 
 
