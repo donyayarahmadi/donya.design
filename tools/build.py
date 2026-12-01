@@ -619,6 +619,38 @@ olt_body = f'''
 <p class="ch-note">Credits: 3D models “Duplex” and “Apartment floor plan” by SrMonteiro on Sketchfab, CC BY 4.0. Intro video from Coverr, AI-generated.</p>
 '''
 
+
+# ---------------------------------------------------------------- ORA (concept)
+ora_body = f'''
+{tldr("A self-initiated concept: the online shop of a fictional womenswear brand with two boutiques on the lake. One site to browse the collection, build a look, and choose home delivery or pick-up in either boutique.",
+      "Concept project · Product designer, UX & UI · live prototype built with AI in Higgsfield",
+      [("2", "boutiques, one online shop"), ("10", "pieces in the demo catalogue"), ("3", "ways to get an order: home or either boutique")])}
+<div class="callout"><b>Concept project.</b> Ora is a fictional brand. There are no real orders or payments, and the images are AI-generated.</div>
+
+{h2("01 — The idea", "Two boutiques, one online shop")}
+<p>Ora has two shops a few steps apart. Ora Abbigliamento sells womenswear, its own lines, leather and shoes. Ora Accessori sells bijoux, bags, scarves and gifts. The website brings both into one catalogue, so a look can mix pieces from the two shops.</p>
+
+{h2("02 — Browsing", "Find a piece fast")}
+<p>The home page leads into four categories, then the New in grid. Visitors can filter by category, size, colour, price and sale, and sort by newest or price. On each product, Quick add shows the sizes, so a piece goes into the bag in two clicks without leaving the grid.</p>
+{figs(("ora-categories.jpg", "<b>Shop by category.</b> Four entry points, then the New in grid with filters."), cls="one")}
+
+{h2("03 — Shop the look", "Sell the outfit, not only the piece")}
+<p>A styled photo has numbered points on each piece. Next to it, the list shows every item with its price, and one button adds the full look to the bag in size M. Sizes can be changed in the bag.</p>
+{figs(("ora-look.jpg", "<b>Shop the look.</b> Four pieces, one button, and a short message to confirm."), cls="one")}
+
+{h2("04 — Bag and checkout", "Delivery or pick-up, in one flow")}
+<p>The bag opens as a side drawer. A bar shows how far the visitor is from free shipping. Size and quantity can be changed for each item. Checkout is for guests, with an optional account, in three steps: contact, delivery and payment.</p>
+<p>Delivery offers home delivery or free pick-up in either boutique, ready in 2 hours. Payment offers card, PayPal, Apple Pay, or paying at pick-up.</p>
+{figs(("ora-bag.jpg", "<b>Bag.</b> Free shipping progress, sizes and quantities, and the subtotal."),
+      ("ora-checkout.jpg", "<b>Checkout.</b> Guest checkout, with the order summary always visible."))}
+
+{h2("05 — The boutiques", "The shop online, the shops in town")}
+<p>Each boutique has its own card with what it sells, its address and opening hours. Below, an Instagram row links each post to the product, and Ora Club invites visitors to join for early arrivals and 10% off their first order.</p>
+{figs(("ora-boutiques.jpg", "<b>Boutiques.</b> What each shop sells, where it is, and when it is open."),
+      ("ora-club.jpg", "<b>Instagram and Ora Club.</b> Shop the feed, and join the club."))}
+{proto("Ora · live site", "Browse the collection, add the full look, and go through the checkout. No real payment is made.", "ora-look.jpg", "https://ora-boutique-lago.higgsfield.app/", tag="LIVE PROTOTYPE")}
+'''
+
 CASES = [
     ("education", "Education System", "How subjects, books and exams became one connected system on Aladia.",
      "cover-education.jpg", "education-tabs.jpg",
@@ -659,7 +691,12 @@ CASES = [
      "cover-oltrelago.jpg", "olt-cutaway.jpg",
      "A self-initiated concept for a fictional architecture studio on Lake Lecco. Most small studio websites are flat templates. I designed one where the scroll is the camera: a film turns into a real 3D model, the house opens floor by floor, and the visitor chooses a floor and goes inside.",
      [("Type", "Concept project"), ("Role", "Product Designer, UX, UI & interaction"), ("Platform", "Web, desktop + mobile"), ("Prototype", "Built with AI tools"), ("Focus", "Scroll storytelling<br>3D floor picker")],
-     olt_body, ("education", "Education System", "Information architecture · System design", "cover-education.jpg")),
+     olt_body, ("ora", "Ora", "Concept · E-commerce website", "cover-ora.jpg")),
+    ("ora", "Ora", "A concept online shop for a womenswear brand with two boutiques on the lake.",
+     "cover-ora.jpg", "ora-hero.jpg",
+     "A self-initiated concept for a fictional womenswear brand with two boutiques on the lake. I designed one online shop for both: a catalogue with filters and quick add, a shop-the-look section, a bag drawer, and a guest checkout with home delivery or pick-up in either boutique.",
+     [("Type", "Concept project"), ("Role", "Product Designer, UX & UI"), ("Platform", "Web, responsive"), ("Prototype", "Built with AI in Higgsfield"), ("Focus", "E-commerce flow<br>Click and collect")],
+     ora_body, ("education", "Education System", "Information architecture · System design", "cover-education.jpg")),
 ]
 
 WORKS = [
@@ -670,7 +707,7 @@ WORKS = [
     ("design-system", "Design System", ["Design tokens", "Component library"], "cover-design-system.jpg", ""),
     ("connecta", "Connecta", ["Role-based dashboards", "Setup wizard design"], "cover-connecta.jpg", "right"),
     ("live-tv", "Live TV Guide", ["Concept project", "Android TV · D-Pad UX"], "cover-tv.jpg", ""),
-    ("oltrelago", "Oltrelago", ["Concept project", "3D scroll storytelling"], "cover-oltrelago.jpg", "right"),
+    ("oltrelago", "Oltrelago", ["Concept project", "3D scroll storytelling"], "cover-oltrelago.jpg", "right"),    ("ora", "Ora", ["Concept project", "E-commerce · Click and collect"], "cover-ora.jpg", ""),
 ]
 
 TESTIMONIALS = [
@@ -714,7 +751,7 @@ def home():
     works = "".join(
         f'''<div class="work {side}"><a href="#{slug}">
       <div class="work-media"><img src="img/{img}" alt="{title} case study" loading="lazy"></div>
-      <div class="work-meta"><div><div class="work-num">0{i+1} / 08</div><h3>{title}</h3><span class="view-case">VIEW CASE STUDY →</span></div><div class="tags">{"<br>".join(tags)}</div></div>
+      <div class="work-meta"><div><div class="work-num">0{i+1} / 0{len(WORKS)}</div><h3>{title}</h3><span class="view-case">VIEW CASE STUDY →</span></div><div class="tags">{"<br>".join(tags)}</div></div>
     </a></div>''' for i, (slug, title, tags, img, side) in enumerate(WORKS))
     slides = "".join(
         f'<div class="slide"><blockquote>“{q}”</blockquote><div class="avatar">{ini}</div><div class="who">{who}</div><div class="role">{role}</div></div>'
