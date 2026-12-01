@@ -740,6 +740,80 @@ ICON_IN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><
 ICON_MAIL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
 
 
+CV_JOBS = [
+    ("May 2026 – Sep 2026", "Connecta", "Freelance · Remote", "Product Designer",
+     "No-code integration platform for Odoo.",
+     ["Designed a marketing website and Connecta Studio, a node-based editor for building and managing data pipelines.",
+      "Turned complex technical workflows into simple interfaces for non-technical business users: information architecture, interaction patterns and product terms.",
+      "Worked closely with engineering to match design decisions to technical limits and scope."],
+     [("50+", "screens"), ("20", "user flows")], "connecta"),
+    ("Apr 2024 – May 2026", "Aladia", "Remote, Italy", "UI/UX Designer",
+     "B2B and B2C e-learning platform: courses, exams, books, subscriptions and payments.",
+     ["Owned product design end to end, from discovery and user flows to interactive prototypes and design QA, for 5 user roles: teachers, publishers, learners, parents and organisations.",
+      "Shipped 4 major features from concept to production: book management, an exam builder, a global subject library, and bundles and subscriptions.",
+      "Ran Maze tests with 50 participants on 4 key flows, and redesigned each flow based on the results.",
+      "Built a 3-tier Figma design system from scratch, adopted by the product team.",
+      "Prototyped in real code with AI tools (Cursor, Claude Code), wrote handover specs, and reviewed every build against Figma before release."],
+     [("100+", "screens"), ("42%", "faster exam creation"), ("60 → 88%", "checkout task success"), ("62 → 81", "book upload usability score"), ("735", "design tokens"), ("450+", "components")], "education"),
+    ("Apr 2023 – Mar 2024", "Upwork", "Freelance · Remote", "UI/UX Designer",
+     "Design services for international clients.",
+     ["Delivered end-to-end projects in different industries: user research, personas, wireframes and high-fidelity designs for landing pages, websites and apps.",
+      "Built Figma component libraries for each client’s brand.",
+      "Worked directly with clients to define requirements, present design decisions and iterate on feedback."],
+     [("4", "international clients")], ""),
+]
+
+CV_EDU = [
+    ("2021 – 2024", "M.Sc. in Architecture Engineering", "Politecnico di Milano"),
+    ("2016 – 2020", "B.Sc. in Architecture Design", "Bu-Ali Sina University"),
+]
+CV_CERTS = [
+    ("2023", "Google: Foundations of User Experience (UX) Design", "Coursera"),
+    ("2023", "Product Design Course", "UX/UI"),
+    ("2023 – 2024", "User Interface Design Course", ""),
+]
+CV_SKILLS = [
+    ("Visual & UI design", "High-fidelity UI, typography, colour, grids, visual hierarchy, responsive design, websites and apps, landing pages"),
+    ("Design systems", "Figma, design tokens, component libraries, auto-layout, variants, documentation"),
+    ("Product & UX", "End-to-end design, information architecture, user flows, wireframes, interactive prototyping, usability testing"),
+    ("Engineering collaboration", "Handover specs, developer handoff, design QA, working code prototypes"),
+    ("AI & tools", "Claude, Claude Code, Cursor, Codex, FigJam, Framer (CMS), Photoshop, InDesign, Maze, Miro"),
+]
+CV_LANGS = [("English", "Fluent"), ("Italian", "Intermediate")]
+
+
+def cv_section():
+    jobs = ""
+    for i, (dates, co, where, role, about, bullets, nums, link) in enumerate(CV_JOBS):
+        lis = "".join(f"<li>{b}</li>" for b in bullets)
+        chips = "".join(f'<div class="cv-num"><b>{n}</b><span>{t}</span></div>' for n, t in nums)
+        more = f'<a class="cv-link" href="#{link}">See the case study →</a>' if link else ""
+        jobs += f'''<div class="cv-job reveal">
+      <div class="cv-when"><span class="cv-idx">0{i+1}</span><span class="cv-dates">{dates}</span><h3>{co}</h3><small>{where}</small></div>
+      <div class="cv-what"><h4>{role}</h4><p class="cv-about">{about}</p><ul>{lis}</ul>{more}</div>
+      <div class="cv-nums">{chips}</div>
+    </div>'''
+    edu = "".join(f'<li><span class="cv-dates">{d}</span><b>{t}</b><small>{w}</small></li>' for d, t, w in CV_EDU)
+    certs = "".join(f'<li><span class="cv-dates">{d}</span><b>{t}</b>{f"<small>{w}</small>" if w else ""}</li>' for d, t, w in CV_CERTS)
+    skills = "".join(f'<li><b>{k}</b><small>{v}</small></li>' for k, v in CV_SKILLS)
+    langs = "".join(f'<li><b>{k}</b><small>{v}</small></li>' for k, v in CV_LANGS)
+    return f'''
+    <section class="cv" id="cv">
+      <div class="cv-head">
+        <div><span class="eyebrow">Résumé <span class="count">(CV)</span></span><h2>Experience</h2></div>
+        <p>UI/UX designer with 3+ years of end-to-end design for websites, apps and B2B and B2C products. I use AI tools every day to explore and prototype, and I work closely with engineers.</p>
+        <a class="cv-dl" href="Donya_Yarahmadi_CV.pdf" target="_blank" rel="noopener">Download CV <span>PDF ↓</span></a>
+      </div>
+      <div class="cv-jobs">{jobs}</div>
+      <div class="cv-grid">
+        <div class="cv-col"><span class="eyebrow">Education</span><ul class="cv-list">{edu}</ul></div>
+        <div class="cv-col"><span class="eyebrow">Certifications</span><ul class="cv-list">{certs}</ul></div>
+        <div class="cv-col"><span class="eyebrow">Skills</span><ul class="cv-list">{skills}</ul></div>
+        <div class="cv-col"><span class="eyebrow">Languages</span><ul class="cv-list">{langs}</ul></div>
+      </div>
+    </section>'''
+
+
 def dots(n=4):
     return '<div class="dots">' + "<i></i>" * n + "</div>"
 
@@ -805,6 +879,7 @@ def home():
   </section>
 
   <div class="frame">
+    {cv_section()}
     <div class="cs-split"><div class="sticky"><span class="word l">Case</span><span class="word r">studies</span></div></div>
     <div class="works-head" id="work">
       <div><span class="eyebrow">Selected works <span class="count">(0{len(WORKS)})</span></span><h2>Complex products, made simple to use</h2></div>
@@ -867,7 +942,7 @@ def page():
 <header class="header">
   <div class="frame">
     <a class="logo" href="#">Donya<br>Design</a>
-    <nav class="nav"><a href="#" data-nav="home" data-roll>HOME</a><a href="#work" data-nav="work" data-roll>WORKS</a></nav>
+    <nav class="nav"><a href="#" data-nav="home" data-roll>HOME</a><a href="#cv" data-nav="cv" data-roll>CV</a><a href="#work" data-nav="work" data-roll>WORKS</a></nav>
     <a class="cta-call" href="https://calendly.com/donyarahmadi/30min" target="_blank" rel="noopener"><span>Book a Call</span><span class="arrow">→</span></a>
   </div>
 </header>

@@ -753,3 +753,56 @@ figcaption{max-width:62ch}
 /* More work: second grid under Selected works */
 .more-head { padding-top: 110px; }
 @media (max-width: 760px) { .more-head { padding-top: 70px; } }
+/* ---------- CV section (home, before case studies) ---------- */
+.cv { border-bottom: 1px solid var(--line); }
+.cv-head { padding: 110px var(--pad) 60px; display: grid; grid-template-columns: 2fr 1fr; gap: 28px 40px; align-items: end; border-bottom: 1px solid var(--line); }
+.cv-head h2 { margin-top: 28px; font: 700 clamp(40px, 4.2vw, 68px)/1.04 var(--f-display); letter-spacing: -0.035em; }
+.cv-head p { color: var(--muted); font-size: 18px; line-height: 1.4; }
+.cv-dl { grid-column: 2; justify-self: start; display: inline-flex; align-items: center; gap: 14px; padding: 14px 20px; background: var(--ink, #0a0a0a); color: #fff; font: 500 15px/1 var(--f-sans); border-radius: 999px; transition: transform .25s; }
+.cv-dl span { font: 400 12px/1 var(--f-mono); letter-spacing: .06em; opacity: .7; }
+.cv-dl:hover { transform: translateY(-2px); }
+.cv-job { display: grid; grid-template-columns: 1fr 2fr 1fr; border-bottom: 1px solid var(--line); position: relative; }
+.cv-job > div { padding: 44px var(--pad) 48px; }
+.cv-job > div + div { border-left: 1px solid var(--line); }
+.cv-when { display: flex; flex-direction: column; gap: 10px; }
+.cv-idx, .cv-dates { font: 400 13px/1 var(--f-mono); color: var(--muted); letter-spacing: .04em; }
+.cv-when h3 { margin-top: 18px; font: 700 clamp(30px, 2.8vw, 44px)/1 var(--f-display); letter-spacing: -0.03em; }
+.cv-when small { color: var(--muted); font-size: 15px; }
+.cv-what h4 { font: 600 22px/1.2 var(--f-sans); letter-spacing: -0.01em; }
+.cv-about { margin: 8px 0 22px; color: var(--muted); font-size: 16px; }
+.cv-what ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.cv-what li { position: relative; padding-left: 22px; font-size: 16px; line-height: 1.5; }
+.cv-what li::before { content: ""; position: absolute; left: 0; top: .72em; width: 10px; height: 1px; background: var(--ink, #0a0a0a); }
+.cv-link { display: inline-block; margin-top: 24px; font: 400 13px/1 var(--f-mono); letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
+.cv-link:hover { color: var(--ink, #0a0a0a); }
+.cv-nums { display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 0; padding: 0 !important; }
+.cv-num { padding: 24px var(--pad); border-bottom: 1px solid var(--line); }
+.cv-num:nth-child(odd) { border-right: 1px solid var(--line); }
+.cv-num b { display: block; font: 700 clamp(24px, 2.2vw, 34px)/1 var(--f-display); letter-spacing: -0.03em; }
+.cv-num span { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.3; }
+.cv-nums .cv-num:only-child { grid-column: span 2; border-right: 0; }
+.cv-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+.cv-col { padding: 44px var(--pad) 56px; }
+.cv-col + .cv-col { border-left: 1px solid var(--line); }
+.cv-list { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 20px; }
+.cv-list li { display: flex; flex-direction: column; gap: 6px; }
+.cv-list b { font: 500 16px/1.35 var(--f-sans); }
+.cv-list small { color: var(--muted); font-size: 14px; line-height: 1.45; }
+@media (max-width: 1100px) {
+  .cv-job { grid-template-columns: 1fr 2fr; }
+  .cv-nums { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); border-left: 0 !important; border-top: 1px solid var(--line); }
+  .cv-num { border-right: 1px solid var(--line); }
+  .cv-grid { grid-template-columns: 1fr 1fr; }
+  .cv-col:nth-child(3) { border-left: 0; }
+  .cv-col:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 760px) {
+  .cv-head { grid-template-columns: 1fr; padding-top: 70px; }
+  .cv-dl { grid-column: 1; }
+  .cv-job { grid-template-columns: 1fr; }
+  .cv-job > div + div { border-left: 0; }
+  .cv-what { padding-top: 0 !important; }
+  .cv-nums { grid-template-columns: 1fr 1fr; }
+  .cv-grid { grid-template-columns: 1fr; }
+  .cv-col + .cv-col { border-left: 0; border-top: 1px solid var(--line); }
+}

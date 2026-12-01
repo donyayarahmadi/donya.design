@@ -26,10 +26,10 @@
     var name = views[h] ? h : "home";
     $$(".view").forEach(function (v) { v.classList.toggle("on", v.id === "view-" + name); });
     document.body.classList.toggle("is-case", name !== "home");
-    $$(".nav a").forEach(function (a) { a.classList.toggle("active", a.dataset.nav === (name === "home" ? (h === "work" ? "work" : "home") : "work")); });
+    $$(".nav a").forEach(function (a) { a.classList.toggle("active", a.dataset.nav === (name === "home" ? (h === "work" || h === "cv" ? h : "home") : "work")); });
     document.title = name === "home" ? "Donya Yarahmadi — Product Designer" : ($("#view-" + name + " h1").textContent + " — Donya Yarahmadi");
-    if (h === "work") {
-      var w = $("#work");
+    if (h === "work" || h === "cv") {
+      var w = $("#" + h);
       if (w) setTimeout(function () { window.scrollTo({ top: w.getBoundingClientRect().top + window.scrollY - 70, behavior: reduce ? "auto" : "smooth" }); }, 30);
     } else {
       window.scrollTo(0, 0);
