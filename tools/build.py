@@ -706,7 +706,7 @@ ora_body = f'''
 <p>The same three pages, before and after. Names and faces on the original are blurred.</p>
 {beforeafter(("Home page", "ora-ba-home-before.jpg", "A full-screen slider and a menu, with no promise about shipping or pick-up.", "ora-ba-home-after.jpg", "The season’s story, one clear button, and free pick-up and returns in the top bar."),
              ("Category page", "ora-ba-cat-before.jpg", "A big black banner, a missing photo, and no filters.", "ora-ba-cat-after.jpg", "Quick category chips, filters for size, colour and price, and the price and colours under every product."),
-             ("Product page", "ora-ba-pdp-before.jpg", "Colour and size hidden in drop-downs, and no delivery or store details.", "ora-ba-pdp-after.jpg", "Size buttons with sold-out sizes crossed out, delivery and pick-up times, and help on WhatsApp."))}
+             ("Product page", "ora-ba-pdp-before.jpg", "Colour and size hidden in drop-downs, and no delivery or store details.", "ora-ba-pdp-after.jpg", "Colour and sizes as buttons, delivery and pick-up times, a pairing tip, and help on WhatsApp."))}
 
 {h2("07 — Marketing", "One voice, from post to bag")}
 <p>A new shop only sells if people reach it. I designed a seasonal campaign, “Winter on the lake”, with the same colours, tone and photos on every channel. Every piece leads to a product page, and every link is tagged, so we can see which channel sells.</p>
