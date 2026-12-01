@@ -868,7 +868,6 @@ def home():
 
   <div class="frame">
     {cv_section()}
-    <div class="cs-split"><div class="sticky"><span class="word l">Case</span><span class="word r">studies</span></div></div>
     <div class="works-head" id="work">
       <div><span class="eyebrow">Selected works <span class="count">(0{len(WORKS)})</span></span><h2>Complex products, made simple to use</h2></div>
     </div>
