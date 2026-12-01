@@ -873,3 +873,11 @@ figcaption{max-width:62ch}
 @media (min-width: 1100px) { .ba-wrap { width: min(1200px, 92vw); margin-left: 50%; transform: translateX(-50%); } }
 @media (max-width: 760px) { .ba-pair { grid-template-columns: 1fr; } }
 .ba .ph { aspect-ratio: 1.95 / 1; } .ba .ph img { object-position: top center; }
+/* Pillar card visuals */
+.pillar-img { margin: -22px -22px 6px; border-bottom: 1px solid var(--line); background: #f3f0ea; border-radius: 12px 12px 0 0; overflow: hidden; height: 190px; display: flex; align-items: center; justify-content: center; }
+.pillar-img img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.pillars .pillar:last-child:nth-child(odd) .pillar-img { height: 300px; }
+.pillar-img { height: 210px; padding: 14px; }
+.pillar-img img { object-fit: contain; object-position: center; border-radius: 6px; }
+.pillars .pillar:last-child:nth-child(odd) .pillar-img { height: 340px; }
+.pillar-img { height: 250px; }

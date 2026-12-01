@@ -99,8 +99,8 @@ def formula():
     return f'<div class="formula reveal">{inner}<span class="op">=</span><span class="lever big lv-r">Online sales</span></div>'
 
 def pillars(*items):
-    """items: (lever, title, [initiatives], measure)"""
-    out = "".join(f'''<div class="pillar reveal"><span class="lever {LEVER_CLS[lv]}">{lv}</span><h4>{t}</h4><ul>{"".join(f"<li>{x}</li>" for x in ini)}</ul><div class="need-m"><small>Measure</small><b>{m}</b></div></div>''' for lv, t, ini, m in items)
+    """items: (lever, title, [initiatives], measure, img)"""
+    out = "".join(f'''<div class="pillar reveal"><div class="pillar-img"><img src="img/{img}" alt="{t}: example from the prototype" loading="lazy"></div><span class="lever {LEVER_CLS[lv]}">{lv}</span><h4>{t}</h4><ul>{"".join(f"<li>{x}</li>" for x in ini)}</ul><div class="need-m"><small>Measure</small><b>{m}</b></div></div>''' for lv, t, ini, m, img in items)
     return f'<div class="pillars">{out}</div>'
 
 def channels(*items):
@@ -677,12 +677,12 @@ ora_body = f'''
 {h2("03 — Growth model", "Every idea moves one number")}
 <p>Online sales come from four numbers multiplied together. I built the plan on five pillars: four that each move one number, and a fifth, data, that keeps them all in check.</p>
 {formula()}
-{pillars(("Visitors", "Digital marketing", ["One content plan for both boutiques’ Instagram accounts", "Meta Ads with a dynamic catalogue and retargeting", "Basic SEO and Google Business profiles", "UTM tags on every link"], "Monthly sessions, return on ad spend"),
-         ("Conversion", "UX optimisation", ["Filters for size, colour, price and availability", "Quick add and a sticky bar on mobile", "Guest checkout and in-store pick-up", "Size guide and WhatsApp help on the product page"], "Conversion rate, checkout abandonment"),
-         ("Order value", "Cross-selling", ["Complete the look on every product page", "Shop the look on the home page and in emails", "Small accessories suggested in the bag", "One free-shipping threshold with a progress bar"], "Average order value, orders with 2+ items"),
-         ("Loyalty", "Email and WhatsApp", ["Welcome, abandoned cart and post-purchase emails", "WhatsApp for order updates, promotions only with consent", "One club, with the same points online and in store"], "Repeat purchase in 90 days, email revenue"),
-         ("Data", "Analytics", ["One dashboard for both boutiques", "A monthly report with 6 KPIs and three priorities", "Monthly A/B tests on pages, emails and ads"], "All levers"))}
-<p class="ch-note">I also built a simple model of how small gains add up. It uses demo data and cautious guesses, to be checked with real data and A/B tests, so I don’t show its numbers here as results.</p>
+{pillars(("Visitors", "Digital marketing", ["One content plan for both boutiques’ Instagram accounts", "Meta Ads with a dynamic catalogue and retargeting", "Basic SEO and Google Business profiles", "UTM tags on every link"], "Monthly sessions, return on ad spend", "ora-g-channels.jpg"),
+         ("Conversion", "UX optimisation", ["Filters for size, colour, price and availability", "Quick add and a sticky bar on mobile", "Guest checkout and in-store pick-up", "Size guide and WhatsApp help on the product page"], "Conversion rate, checkout abandonment", "ora-g-filters.jpg"),
+         ("Order value", "Cross-selling", ["Complete the look on every product page", "Shop the look on the home page and in emails", "Small accessories suggested in the bag", "One free-shipping threshold with a progress bar"], "Average order value, orders with 2+ items", "ora-g-shipping.jpg"),
+         ("Loyalty", "Email and WhatsApp", ["Welcome, abandoned cart and post-purchase emails", "WhatsApp for order updates, promotions only with consent", "One club, with the same points online and in store"], "Repeat purchase in 90 days, email revenue", "ora-g-club.jpg"),
+         ("Data", "Analytics", ["One dashboard for both boutiques", "A monthly report with 6 KPIs and three priorities", "Monthly A/B tests on pages, emails and ads"], "All levers", "ora-g-dashboard.jpg"))}
+<p class="ch-note">Images: details from my prototype and its back office, with demo data. I also built a simple model of how small gains add up. It uses demo data and cautious guesses, to be checked with real data and A/B tests, so I don’t show its numbers here as results.</p>
 
 {h2("04 — From need to idea", "Each customer need becomes one idea")}
 <p>For the shop itself, I turned each problem into a customer need, an idea in the prototype, and a way to measure it.</p>
@@ -697,6 +697,8 @@ ora_body = f'''
 {h2("05 — Decisions", "One shop, with the boutiques on every step")}
 {opts(("no", "Two separate websites.", "Each boutique keeps its own site, and the accessories stay offline."),
       ("yes", "One shop, two boutiques.", "Each boutique keeps its name, but customers share one catalogue, one bag, one account and one checkout. A coat and a pair of earrings go in the same order."))}
+{figs(("ora-g-cart.jpg", "<b>One bag, two boutiques.</b> A puffer from one shop and bijoux from the other, in the same order."),
+      ("ora-g-pdp.jpg", "<b>A product page that helps decide.</b> Colours and sizes as buttons, stock left, pick-up time and WhatsApp."))}
 {opts(("no", "Store details behind footer links.", "How the original did it. Visitors had to go looking for addresses, hours and returns."),
       ("yes", "The boutiques on every step.", "Free pick-up and returns in the top bar, a card for each boutique with address and hours, and pick-up in either shop at checkout."))}
 {opts(("no", "Three levels of drop-downs.", "Every category reachable, but hard to scan, with duplicates."),
