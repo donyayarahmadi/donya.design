@@ -77,6 +77,11 @@ def research(method, rows, note=""):
     n = f'<p class="ch-note">{note}</p>' if note else ""
     return f'<div class="research reveal"><span class="flow-tag">USABILITY TESTING</span><p class="rm">{method}</p><table><thead><tr><th>Measure</th><th>Before</th><th>After</th></tr></thead><tbody>{r}</tbody></table>{n}</div>'
 
+def needs(rows, note=""):
+    r = "".join(f'<tr><td>{a}</td><td>{b}</td><td class="after">{c}</td></tr>' for a, b, c in rows)
+    n = f'<p class="ch-note">{note}</p>' if note else ""
+    return f'<div class="research reveal"><span class="flow-tag">FROM NEED TO IDEA</span><table><thead><tr><th>The customer wants</th><th>In the prototype</th><th>How we measure it</th></tr></thead><tbody>{r}</tbody></table>{n}</div>'
+
 def iatree(focus=None, note=None):
     def col(name, sub, groups, item, details):
         g = "".join(f"<li>{x}</li>" for x in groups)
@@ -622,52 +627,73 @@ olt_body = f'''
 
 # ---------------------------------------------------------------- ORA (concept)
 ora_body = f'''
-{tldr("A redesign of a real boutique’s online shop, renamed Ora, made as a demo for local shops. The original site hid what makes a local shop worth buying from: its stores, pick-up and opening hours. The redesign puts them everywhere.",
+{tldr("A proposal for two sister boutiques in a lake town. One sold clothes online, the other only had a showcase site. I designed one online shop for both, and tied every idea to a sales measure.",
       "Concept redesign · Product designer, UX & UI · live prototype built with AI in Higgsfield",
-      [("2", "boutiques, one online shop"), ("1", "level of navigation, down from 3"), ("3", "ways to get an order: home or either boutique")])}
-<div class="callout"><b>Concept redesign.</b> Ora is based on a real boutique’s website, with a new name. The products and images are AI-generated, and there are no real orders or payments.</div>
+      [("2 → 1", "websites, now one shop and one bag"), ("13", "ideas, each tied to a sales measure"), ("1", "level of navigation, down from 3")])}
+<div class="callout"><b>Concept redesign.</b> Ora is based on a real proposal for two local boutiques, with a new name. The products and images in the prototype are AI-generated, and there are no real orders or payments.</div>
 
-{h2("01 — Context", "A demo for local shops")}
-<p>I offer website redesigns to small local businesses. To show a boutique what its site could be, I took the online shop of a real boutique, renamed it Ora, and redesigned it end to end.</p>
+{h2("01 — Context", "Two boutiques, two websites")}
+<p>Two boutiques from the same family sit a few streets apart. One sells womenswear, its own lines, leather and shoes, and has an online shop. The other sells bijoux, accessories and gifts, but its website is only a showcase: nothing can be bought online.</p>
+<p>I prepared a proposal for one new online shop for both. Later I renamed it Ora, and now I use it as a demo for other local shops.</p>
 
-{h2("02 — The problem", "The original shop hid what makes it local")}
+{h2("02 — The problem", "The online shop hid what makes it local")}
+<p>I started from what already worked: own lines with names people remember, rich product pages, an active Instagram, and WhatsApp for questions. Then I listed what got in the way.</p>
 <ul>
+<li><strong>One shop offline:</strong> the accessories could not be bought online, so the two boutiques could not sell together.</li>
 <li><strong>Deep menus:</strong> three levels of drop-downs, with some categories listed twice and named differently on different pages.</li>
 <li><strong>No reasons to trust it:</strong> shipping costs, delivery times, returns, store addresses and opening hours were not on the product page.</li>
 <li><strong>Confusing product options:</strong> the colours in the drop-down did not match the colours in the photos.</li>
 <li><strong>Hard on mobile:</strong> pinch-to-zoom was turned off, so shoppers could not look closely at a product.</li>
 </ul>
+{figs(("ora-before-menu.jpg", "<b>Before: the Shop menu.</b> Lines, clothing and leather in one large drop-down, with more menus next to it."),
+      ("ora-before-product.jpg", "<b>Before: a product page.</b> Options in drop-downs, and no shipping, returns or store details."))}
 
-{h2("03 — Decisions", "Show the shops, flatten the menu")}
+{h2("03 — Process", "From each need to one idea and one measure")}
+{process(("Audit", "Studied the public pages of both sites: strengths first, then problems."),
+         ("Needs", "Turned each problem into a customer need, an idea in the prototype, and a way to measure it."),
+         ("Prototype", "Built the shop as a working prototype with AI, so the ideas could be clicked, not just read."),
+         ("Beyond the shop", "Added a back office for both boutiques, a marketing kit, and a platform plan in six phases."))}
+{needs([("Find her size fast", "Filters for size, colour, price and availability, in a drawer on mobile", "Filter use, time to reach a product"),
+        ("Add to the bag in one click", "Quick add, with the size chosen from the grid", "Adds to bag from the catalogue"),
+        ("Know what to wear it with", "Complete the look, size guide, stock per boutique, WhatsApp", "Items per order, returns for wrong size"),
+        ("Know when shipping is free", "One free-shipping threshold, with a progress bar in the bag", "Average order value"),
+        ("Buy the accessories too", "Both boutiques in the same bag", "Orders with items from both shops"),
+        ("Pay simply", "One-page guest checkout, pick-up in a boutique, total always visible", "Checkout abandonment"),
+        ("Find the boutiques", "A boutique page with contacts, directions and opening hours", "Clicks on directions and WhatsApp")])}
+
+{h2("04 — Decisions", "One shop, with the boutiques on every step")}
+{opts(("no", "Two separate websites.", "Each boutique keeps its own site, and the accessories stay offline."),
+      ("yes", "One shop, two boutiques.", "Each boutique keeps its name, but customers share one catalogue, one bag, one account and one checkout. A coat and a pair of earrings go in the same order."))}
 {opts(("no", "Store details behind footer links.", "How the original did it. Visitors had to go looking for addresses, hours and returns."),
       ("yes", "The boutiques on every step.", "Free pick-up and returns in the top bar, a card for each boutique with address and hours, and pick-up in either shop at checkout."))}
 {opts(("no", "Three levels of drop-downs.", "Every category reachable, but hard to scan, with duplicates."),
       ("yes", "One level of categories.", "New in, the main categories and Sale in one row, with filters on the grid for the rest."))}
-{h2("04 — Browsing", "Find a piece fast")}
+
+{h2("05 — Measuring the ideas", "Every idea moves one number")}
+<p>Online sales are visitors × conversion × average order value. I linked each of the 13 ideas to one of these levers, and built a simple model to show how small gains add up. The model uses demo data and cautious guesses, to be checked later with real data and A/B tests, so I don’t show its numbers here as results.</p>
+
+{h2("06 — Browsing", "Find a piece fast")}
 <p>The home page leads into four categories, then the New in grid. Visitors can filter by category, size, colour, price and sale, and sort by newest or price. On each product, Quick add shows the sizes, so a piece goes into the bag in two clicks without leaving the grid.</p>
 {figs(("ora-categories.jpg", "<b>Shop by category.</b> Four entry points, then the New in grid with filters."), cls="one")}
 
-{h2("05 — Shop the look", "Sell the outfit, not only the piece")}
+{h2("07 — Shop the look", "Sell the outfit, not only the piece")}
 <p>A styled photo has numbered points on each piece. Next to it, the list shows every item with its price, and one button adds the full look to the bag in size M. Sizes can be changed in the bag.</p>
 {figs(("ora-look.jpg", "<b>Shop the look.</b> Four pieces, one button, and a short message to confirm."), cls="one")}
 
-{h2("06 — Bag and checkout", "Delivery or pick-up, in one flow")}
+{h2("08 — Bag and checkout", "Delivery or pick-up, in one flow")}
 <p>The bag opens as a side drawer. A bar shows how far the visitor is from free shipping. Size and quantity can be changed for each item. Checkout is for guests, with an optional account, in three steps: contact, delivery and payment.</p>
 <p>Delivery offers home delivery or free pick-up in either boutique, ready in 2 hours. Payment offers card, PayPal, Apple Pay, or paying at pick-up.</p>
 {figs(("ora-bag.jpg", "<b>Bag.</b> Free shipping progress, sizes and quantities, and the subtotal."),
       ("ora-checkout.jpg", "<b>Checkout.</b> Guest checkout, with the order summary always visible."))}
 
-{h2("07 — The boutiques", "The shop online, the shops in town")}
+{h2("09 — The boutiques", "The shop online, the shops in town")}
 <p>Each boutique has its own card with what it sells, its address and opening hours. Below, an Instagram row links each post to the product, and Ora Club invites visitors to join for early arrivals and 10% off their first order.</p>
 {figs(("ora-boutiques.jpg", "<b>Boutiques.</b> What each shop sells, where it is, and when it is open."),
       ("ora-club.jpg", "<b>Instagram and Ora Club.</b> Shop the feed, and join the club."))}
 {proto("Ora · live site", "Browse the collection, add the full look, and go through the checkout. No real payment is made.", "ora-look.jpg", "https://ora-boutique-lago.higgsfield.app/", tag="LIVE PROTOTYPE")}
 
-{h2("08 — What I learned", "Local trust matters")}
-<ul>
-<li><strong>Trust is part of the interface.</strong> For a local shop, real addresses, opening hours and pick-up are as important as the products.</li>
-<li><strong>Small shops need simple structure.</strong> One clear level of categories plus filters is easier to use, and easier for the owner to keep up to date.</li>
-</ul>
+{h2("10 — What I learned", "Local trust matters")}
+<p>For a local shop, trust is part of the interface. Real addresses, opening hours, pick-up and a quick answer on WhatsApp matter as much as the products.</p>
 '''
 
 CASES = [
@@ -713,14 +739,14 @@ CASES = [
      olt_body, ("ora", "Ora", "Concept · E-commerce website", "cover-ora.jpg")),
     ("ora", "Ora", "A concept online shop for a womenswear brand with two boutiques on the lake.",
      "cover-ora.jpg", "ora-hero.jpg",
-     "A redesign of a real boutique’s online shop, renamed Ora, made as a demo for local shops. In the redesign, one online shop serves two boutiques: a catalogue with filters and quick add, a shop-the-look section, a bag drawer, and a guest checkout with home delivery or pick-up in either boutique.",
+     "A proposal for two sister boutiques with two separate websites, only one of them a shop. I designed one online shop for both: one catalogue and one bag, filters and quick add, shop the look, and a guest checkout with pick-up in either boutique. Renamed Ora, it is now my demo for local shops.",
      [("Type", "Concept redesign"), ("Role", "Product Designer, UX & UI"), ("Platform", "Web, responsive"), ("Prototype", "Built with AI in Higgsfield"), ("Focus", "E-commerce flow<br>Click and collect")],
      ora_body, ("education", "Education System", "Information architecture · System design", "cover-education.jpg")),
 ]
 
 WORKS = [
-    ("exam", "Exam Module", ["Live proctoring UX", "Grading system design"], "cover-exam.jpg", ""),
-    ("education", "Education System", ["Information architecture", "System design"], "cover-education.jpg", "right"),
+    ("education", "Education System", ["Information architecture", "System design"], "cover-education.jpg", ""),
+    ("exam", "Exam Module", ["Live proctoring UX", "Grading system design"], "cover-exam.jpg", "right"),
     ("subjects", "Subject Areas", ["Data model design", "Permission systems"], "cover-subjects.jpg", ""),
     ("books", "Book Libraries", ["Content library design", "In-lecture book reader"], "cover-books.jpg", "right"),
     ("design-system", "Design System", ["Design tokens", "Component library"], "cover-design-system.jpg", ""),
