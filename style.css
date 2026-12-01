@@ -816,3 +816,11 @@ figcaption{max-width:62ch}
 .cv-next:hover { background: rgba(10,10,10,.03); }
 .cv-next:hover i { transform: translateY(6px); }
 @media (max-width: 760px) { .cv-btns { grid-column: 1; } }
+/* Compact CV: one line per job */
+.cv-head { padding-top: 90px; padding-bottom: 50px; }
+.cv-job > div { padding-top: 36px; padding-bottom: 38px; }
+.cv-what .cv-about { color: var(--ink, #0a0a0a); font-size: 17px; line-height: 1.5; margin-bottom: 0; max-width: 620px; }
+.cv-when h3 { margin-top: 12px; }
+.cv-nums { grid-template-columns: 1fr 1fr; }
+.cv-nums .cv-num:last-child:nth-child(odd) { grid-column: span 2; border-right: 0; }
+.cv { border-top: 1px solid var(--line); }

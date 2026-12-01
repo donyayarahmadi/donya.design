@@ -700,8 +700,8 @@ CASES = [
 ]
 
 WORKS = [
-    ("education", "Education System", ["Information architecture", "System design"], "cover-education.jpg", ""),
-    ("exam", "Exam Module", ["Live proctoring UX", "Grading system design"], "cover-exam.jpg", "right"),
+    ("exam", "Exam Module", ["Live proctoring UX", "Grading system design"], "cover-exam.jpg", ""),
+    ("education", "Education System", ["Information architecture", "System design"], "cover-education.jpg", "right"),
     ("subjects", "Subject Areas", ["Data model design", "Permission systems"], "cover-subjects.jpg", ""),
     ("books", "Book Libraries", ["Content library design", "In-lecture book reader"], "cover-books.jpg", "right"),
     ("design-system", "Design System", ["Design tokens", "Component library"], "cover-design-system.jpg", ""),
@@ -742,24 +742,13 @@ ICON_MAIL = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke=
 
 CV_JOBS = [
     ("May 2026 – Sep 2026", "Connecta", "Freelance · Remote", "Product Designer",
-     "No-code integration platform for Odoo.",
-     ["Designed a marketing website and Connecta Studio, a node-based editor for building and managing data pipelines.",
-      "Turned complex technical workflows into simple interfaces for non-technical business users: information architecture, interaction patterns and product terms.",
-      "Worked closely with engineering to match design decisions to technical limits and scope."],
+     "Sole designer of a no-code integration platform for Odoo: the marketing website and Connecta Studio, a node-based editor for data pipelines, made simple for non-technical users.",
      [("50+", "screens"), ("20", "user flows")], "connecta"),
     ("Apr 2024 – May 2026", "Aladia", "Remote, Italy", "UI/UX Designer",
-     "B2B and B2C e-learning platform: courses, exams, books, subscriptions and payments.",
-     ["Owned product design end to end, from discovery and user flows to interactive prototypes and design QA, for 5 user roles: teachers, publishers, learners, parents and organisations.",
-      "Shipped 4 major features from concept to production: book management, an exam builder, a global subject library, and bundles and subscriptions.",
-      "Ran Maze tests with 50 participants on 4 key flows, and redesigned each flow based on the results.",
-      "Built a 3-tier Figma design system from scratch, adopted by the product team.",
-      "Prototyped in real code with AI tools (Cursor, Claude Code), wrote handover specs, and reviewed every build against Figma before release."],
-     [("100+", "screens"), ("42%", "faster exam creation"), ("60 → 88%", "checkout task success"), ("62 → 81", "book upload usability score"), ("735", "design tokens"), ("450+", "components")], "education"),
+     "End-to-end design of a B2B and B2C e-learning platform for 5 user roles. Shipped 4 major features, tested them with Maze, and built the design system from scratch.",
+     [("100+", "screens"), ("42%", "faster exam creation"), ("450+", "components")], "exam"),
     ("Apr 2023 – Mar 2024", "Upwork", "Freelance · Remote", "UI/UX Designer",
-     "Design services for international clients.",
-     ["Delivered end-to-end projects in different industries: user research, personas, wireframes and high-fidelity designs for landing pages, websites and apps.",
-      "Built Figma component libraries for each client’s brand.",
-      "Worked directly with clients to define requirements, present design decisions and iterate on feedback."],
+     "Research, personas, wireframes and high-fidelity designs for landing pages, websites and apps, with a Figma component library for each brand.",
      [("4", "international clients")], ""),
 ]
 
@@ -784,13 +773,12 @@ CV_LANGS = [("English", "Fluent"), ("Italian", "Intermediate")]
 
 def cv_section():
     jobs = ""
-    for i, (dates, co, where, role, about, bullets, nums, link) in enumerate(CV_JOBS):
-        lis = "".join(f"<li>{b}</li>" for b in bullets)
+    for i, (dates, co, where, role, about, nums, link) in enumerate(CV_JOBS):
         chips = "".join(f'<div class="cv-num"><b>{n}</b><span>{t}</span></div>' for n, t in nums)
         more = f'<a class="cv-link" href="#{link}">See the case study →</a>' if link else ""
         jobs += f'''<div class="cv-job reveal">
       <div class="cv-when"><span class="cv-idx">0{i+1}</span><span class="cv-dates">{dates}</span><h3>{co}</h3><small>{where}</small></div>
-      <div class="cv-what"><h4>{role}</h4><p class="cv-about">{about}</p><ul>{lis}</ul>{more}</div>
+      <div class="cv-what"><h4>{role}</h4><p class="cv-about">{about}</p>{more}</div>
       <div class="cv-nums">{chips}</div>
     </div>'''
     edu = "".join(f'<li><span class="cv-dates">{d}</span><b>{t}</b><small>{w}</small></li>' for d, t, w in CV_EDU)
@@ -800,8 +788,7 @@ def cv_section():
     return f'''
     <section class="cv" id="cv">
       <div class="cv-head">
-        <div><span class="eyebrow">Résumé <span class="count">(CV)</span></span><h2>Experience</h2></div>
-        <p>UI/UX designer with 3+ years of end-to-end design for websites, apps and B2B and B2C products. I use AI tools every day to explore and prototype, and I work closely with engineers.</p>
+        <div><span class="eyebrow">CV</span><h2>Experience</h2></div>
         <div class="cv-btns"><a class="cv-dl" href="Donya_Yarahmadi_CV.pdf" target="_blank" rel="noopener">Download CV <span>PDF ↓</span></a><a class="cv-dl cv-ghost" href="#work">See my work <span>↓</span></a></div>
       </div>
       <div class="cv-jobs">{jobs}</div>
@@ -862,7 +849,6 @@ def home():
       <span class="eyebrow">About</span>
       <p class="about-text" data-words>I’m a Product Designer in Milan. For 3+ years I’ve designed B2B and B2C SaaS, shaping the structure behind complex products so they feel simple, even when many types of users share the same system.</p>
     </div>
-    <div class="stats"><div class="cols">{stats}</div></div>
   </div>
 
 
