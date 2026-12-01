@@ -85,6 +85,14 @@ def needs(rows):
       <h4>{n}</h4><p>{idea}</p><div class="need-m"><small>Measure</small><b>{m}</b></div></div>''' for i, (n, idea, m, lv) in enumerate(rows))
     return f'<div class="needs">{cards}</div>'
 
+def beforeafter(*rows):
+    """rows: (title, before_img, before_cap, after_img, after_cap)"""
+    out = "".join(f'''<div class="ba reveal"><h4>{t}</h4><div class="ba-pair">
+      <figure><span class="ba-tag">Before</span><div class="ph"><img src="img/{bi}" alt="Before: {t}" loading="lazy"></div><figcaption>{bc}</figcaption></figure>
+      <figure><span class="ba-tag after">After</span><div class="ph"><img src="img/{ai}" alt="After: {t}" loading="lazy"></div><figcaption>{ac}</figcaption></figure>
+    </div></div>''' for t, bi, bc, ai, ac in rows)
+    return f'<div class="ba-wrap">{out}</div>'
+
 def formula():
     parts = [("Visitors", "lv-v"), ("Conversion", "lv-c"), ("Order value", "lv-o"), ("Loyalty", "lv-l")]
     inner = '<span class="op">×</span>'.join(f'<span class="lever big {c}">{n}</span>' for n, c in parts)
@@ -664,8 +672,7 @@ ora_body = f'''
 <li><strong>Hard on mobile:</strong> pinch-to-zoom was turned off, so shoppers could not look closely at a product.</li>
 <li><strong>Marketing that stopped short:</strong> Instagram was active, but posts did not lead to a product, and there was no way to see which channel sold.</li>
 </ul>
-{figs(("ora-before-menu.jpg", "<b>Before: the Shop menu.</b> Lines, clothing and leather in one large drop-down, with more menus next to it."),
-      ("ora-before-product.jpg", "<b>Before: a product page.</b> Options in drop-downs, and no shipping, returns or store details."))}
+{figs(("ora-before-menu.jpg", "<b>Before: the Shop menu.</b> Lines, clothing and leather in one large drop-down, with more menus next to it."), cls="one")}
 
 {h2("03 — Growth model", "Every idea moves one number")}
 <p>Online sales come from four numbers multiplied together. I built the plan on five pillars: four that each move one number, and a fifth, data, that keeps them all in check.</p>
@@ -695,7 +702,13 @@ ora_body = f'''
 {opts(("no", "Three levels of drop-downs.", "Every category reachable, but hard to scan, with duplicates."),
       ("yes", "One level of categories.", "New in, the main categories and Sale in one row, with filters on the grid for the rest."))}
 
-{h2("06 — Marketing", "One voice, from post to bag")}
+{h2("06 — Before and after", "From the home page to the product page")}
+<p>The same three pages, before and after. Names and faces on the original are blurred.</p>
+{beforeafter(("Home page", "ora-ba-home-before.jpg", "A full-screen slider and a menu, with no promise about shipping or pick-up.", "ora-ba-home-after.jpg", "The season’s story, one clear button, and free pick-up and returns in the top bar."),
+             ("Category page", "ora-ba-cat-before.jpg", "A big black banner, a missing photo, and no filters.", "ora-ba-cat-after.jpg", "Quick category chips, filters for size, colour and price, and the price and colours under every product."),
+             ("Product page", "ora-ba-pdp-before.jpg", "Colour and size hidden in drop-downs, and no delivery or store details.", "ora-ba-pdp-after.jpg", "Size buttons with sold-out sizes crossed out, delivery and pick-up times, and help on WhatsApp."))}
+
+{h2("07 — Marketing", "One voice, from post to bag")}
 <p>A new shop only sells if people reach it. I designed a seasonal campaign, “Winter on the lake”, with the same colours, tone and photos on every channel. Every piece leads to a product page, and every link is tagged, so we can see which channel sells.</p>
 {channels(("INSTAGRAM", "Posts that lead to a product", "Three posts with shopping tags, and a weekly plan: hero product, a styling reel filmed in the boutique, bijoux prices, and a story poll. The two accounts mention each other, so an outfit always ends with an accessory.", "Clicks to product pages"),
           ("META ADS", "Retargeting with the real catalogue", "Ads for people who already visited, built from the shop’s catalogue, plus look carousels and stories. A 4-week test, then the budget moves to what sells best.", "Return on ad spend, cost per purchase"),
@@ -704,27 +717,27 @@ ora_body = f'''
           ("LANDING PAGE", "Seasonal gift page", "A Christmas page with budget filters, a delivery deadline and free gift wrapping, where ads, emails and posts all land.", "Conversion from campaigns"),
           ("LOYALTY", "Ora Club", "One card at the till and at checkout, with points in both. Three levels, plus welcome, post-purchase and win-back emails.", "Repeat purchase, online and in-store buyers"))}
 
-{h2("07 — Browsing", "Find a piece fast")}
+{h2("08 — Browsing", "Find a piece fast")}
 <p>The home page leads into four categories, then the New in grid. Visitors can filter by category, size, colour, price and sale, and sort by newest or price. On each product, Quick add shows the sizes, so a piece goes into the bag in two clicks without leaving the grid.</p>
 {figs(("ora-categories.jpg", "<b>Shop by category.</b> Four entry points, then the New in grid with filters."), cls="one")}
 
-{h2("08 — Shop the look", "Sell the outfit, not only the piece")}
+{h2("09 — Shop the look", "Sell the outfit, not only the piece")}
 <p>A styled photo has numbered points on each piece. Next to it, the list shows every item with its price, and one button adds the full look to the bag in size M. Sizes can be changed in the bag.</p>
 {figs(("ora-look.jpg", "<b>Shop the look.</b> Four pieces, one button, and a short message to confirm."), cls="one")}
 
-{h2("09 — Bag and checkout", "Delivery or pick-up, in one flow")}
+{h2("10 — Bag and checkout", "Delivery or pick-up, in one flow")}
 <p>The bag opens as a side drawer. A bar shows how far the visitor is from free shipping. Size and quantity can be changed for each item. Checkout is for guests, with an optional account, in three steps: contact, delivery and payment.</p>
 <p>Delivery offers home delivery or free pick-up in either boutique, ready in 2 hours. Payment offers card, PayPal, Apple Pay, or paying at pick-up.</p>
 {figs(("ora-bag.jpg", "<b>Bag.</b> Free shipping progress, sizes and quantities, and the subtotal."),
       ("ora-checkout.jpg", "<b>Checkout.</b> Guest checkout, with the order summary always visible."))}
 
-{h2("10 — The boutiques", "The shop online, the shops in town")}
+{h2("11 — The boutiques", "The shop online, the shops in town")}
 <p>Each boutique has its own card with what it sells, its address and opening hours. Below, an Instagram row links each post to the product, and Ora Club invites visitors to join for early arrivals and 10% off their first order.</p>
 {figs(("ora-boutiques.jpg", "<b>Boutiques.</b> What each shop sells, where it is, and when it is open."),
       ("ora-club.jpg", "<b>Instagram and Ora Club.</b> Shop the feed, and join the club."))}
 {proto("Ora · live site", "Browse the collection, add the full look, and go through the checkout. No real payment is made.", "ora-look.jpg", "https://ora-boutique-lago.higgsfield.app/", tag="LIVE PROTOTYPE")}
 
-{h2("11 — What I learned", "Local trust matters")}
+{h2("12 — What I learned", "Local trust matters")}
 <p>For a local shop, trust is part of the interface. Real addresses, opening hours, pick-up and a quick answer on WhatsApp matter as much as the products.</p>
 '''
 
